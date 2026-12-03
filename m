@@ -1,34 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796188907;
-	b=t5oX0judOODJ/SH7TmHGjNYOBtc39p83c+i7Tc0ohmoQxrLrPOuY1T8FMzJZ+K8RVCJs
-	 cRHkZPaUAAf15Va15j6L2oeh6tgHUZs4K5wfJFvQdrQYBo9qZ0BnpKYyyJI/awVxQixdU
-	 Y3h7/M9j4kRPLRnLEcPF6A/BHQlhounKENqyJqZsC2dtBQdAIi/rzXeAn/x7yhbRED5Nn
-	 mkVRPpkLKaQqGqOWRJKN48V0Pdh6sn7T4h/w4bR/VXZDCewdu5JlkeG2dDkMUHAe+1Mcr
-	 IibmoCRMgMToeGrkfiJuT17EQzG4PEW5oHQyCOPBenCseSaQFi5/GrLLctGdlW4go+Q==
+	t=1796355415;
+	b=Z11GxfeuTXLNZ67UHAztEkYrOS6BkcIG/aiFL9p7IggBpoIkKWgPtFHw4AvJzxH1a9il
+	 3S42UYdJbIB3v/iwFxp3H8baCIk21mvbxE80ZH8XE7EdlkOpYJk0jD5Wt5/BpgpWt7U2I
+	 U8+L8qCNpzA2uxqKO2ILmA7UmOoEwNi+rLkWkdcCOvZ1hTDlLYwKxr1bY5Dyn5ty7/91H
+	 cH0F18UFDvDxlCA2HQmXI5toAGMXkguDCQ8vyvI93FYgOM0MWO5zLaZrnMseRdUCKUQTc
+	 ftTmhknRs5xU7GaITsNr6nD2kl/vqZOh5sCIS++bIEpanh1AeR08t26eeRKLrbKrwSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796188907;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oRsRlrGNG6U1FyVsRr4x0VQiq8tab1pKHRtluzKpjhg=;
-	b=HSfWTbs4DMjbl6I/Xg6fZ5xRP2osT6XlvczH8pfBwDCTanyOK5cFgooHZ36xhGm23pmc
-	 pEz7beu27lWaxEIY1rCIptQ+q4L4dnxcGBDVZLiHRFOKiXsEreesc/FcuTFP1nAHSBtiW
-	 hWXkk7oabq1428v620dth5vN9gTjC5jb/2t6yqoIpEapoYz7gWl7LVQ/TGSiwgFLycXRv
-	 Pu7QshoULbsStLCaCuFoIPd6BvbOiniOeGGfE7GhKxTfq1f/Ba4pDRwNAplCTJTZxhNzv
-	 wfitCAMePHnsUgI5OurF/5x9kHM97DVJg67zlmac85JSbMKX0gnheSp7vEBqs79FNzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355415;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J7NNRvn/ty2j3WSXvpn33sRNHEwP0To/CpjqsXL49ks=;
+	b=PC+XzYhhtjVdgpuN4y00uAuNL6G+3KXgPa/fxUKL235ZdWdMIR8+bqedNiXiagFu/25D
+	 OdNSrCMuwKNC9uV+oqPaqvPTZ+5ES7Jf279frfFZrDx0q31G3vlHCMvr4ohU7S0qynt8X
+	 I+LBvBUENTIPdoSlD7dk6lkjPcaZHolhlp7TgEyfaRla3DF9DGGJFm0NGa2No507MIjnW
+	 tw3/gJM4W4dLkuODn/eBgnG3VwheWpdZZlSRPJv1hmsTliz/ZwmmrZXeLQKi7aCerxD5s
+	 z+kx9vtK7zlJ5Cei9Ucp77hqWDQSFM0OPWqM/l0B2wBGXwFWs3OhcGxINiuM+EurLmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvDjU3Ol;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B444B606A31A;
-	Wed,  2 Dec 2026 05:21:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858A41F00893;
-	Wed,  2 Dec 2026 05:21:40 +0000 (UTC)
-Message-ID: <877f7259-6065-42ef-9d25-2788c126ab11@linux-m68k.org>
-Date: Wed, 2 Dec 2026 15:21:37 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64779606A689;
+	Fri,  4 Dec 2026 03:36:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvDjU3Ol
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D95F1F00897;
+	Fri,  4 Dec 2026 03:36:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796355415;
+	bh=J7NNRvn/ty2j3WSXvpn33sRNHEwP0To/CpjqsXL49ks=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GvDjU3OltK2e2VLeaelSgzEIB4VL/w0SePwnBn3vCcuvUrgUaZAPLaBCtFDdReOS6
+	 xoHNgyr9fafvu246V0qocrcMl72s/I1+U7Eg31ClJ+7k8Zs86nDrQCOnq/4/3XVHcM
+	 8rxtTI0UWQHk+fsIH1LTUdReWDwoGvrvgODI00I4=
+Date: Thu, 3 Dec 2026 22:42:15 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	linux-usb@vger.kernel.org, linux-sh@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] usb: r8a66597-hcd: fix buffer overflow on odd-length
+ FIFO reads
+Message-ID: <2026120307-fanning-pursuable-6333@gregkh>
+References: <20261005212823.55737-1-kmehltretter@gmail.com>
+ <a7affa82f2d658dc7bc0d5478ed21cd4e9faedbe.camel@physik.fu-berlin.de>
 X-Mailing-List: linux-sh@vger.kernel.org
 List-Id: <linux-sh.vger.kernel.org>
 List-Post: <mailto:linux-sh@vger.kernel.org>
@@ -38,216 +57,90 @@ List-Unsubscribe: <mailto:linux-sh+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sh+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 01/17] PCI: Add pci_bus_size_and_assign_resources()
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Rob Herring
- <robh@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kw@linux.com>,
- David Matlack <dmatlack@google.com>, "Rafael J . Wysocki"
- <rafael@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Helge Deller <deller@gmx.de>, Len Brown <lenb@kernel.org>,
- Dominik Brodowski <linux@dominikbrodowski.net>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-parisc@vger.kernel.org,
- linux-acpi@vger.kernel.org
-Cc: stable@vger.kernel.org
-References: <20261125230925.2441-1-ilpo.jarvinen@linux.intel.com>
- <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a7affa82f2d658dc7bc0d5478ed21cd4e9faedbe.camel@physik.fu-berlin.de>
 
-
-
-On 26/11/26 09:09, Ilpo Järvinen wrote:
-> Bridge window sizing and resource assignment must not run concurrently
-> with another sizing and assignment pass or with device removal.
-> Preventing that requires holding locks across both phases. Many callers
-> outside of PCI core call pci_bus_size_bridges() immediately followed by
-> pci_bus_assign_resources() and cannot hold the PCI core internal locks
-> across the two calls.
+On Tue, Oct 13, 2026 at 07:07:54PM +0200, John Paul Adrian Glaubitz wrote:
+> Hi Greg,
 > 
-> Add pci_bus_size_and_assign_resources() into PCI core which combines
-> these two operations and convert the callers that call them back to
-> back.
+> On Mon, 2026-10-05 at 23:28 +0200, Karl Mehltretter wrote:
+> > An external R8A66597 (pdata->on_chip is not set) is read through a 16-bit
+> > FIFO port. r8a66597_read_fifo() rounds the byte count up to whole words
+> > and passes that word count to ioread16_rep(), which stores two bytes for
+> > every word. For an odd byte count the last word puts one byte more into
+> > the buffer than packet_read() asked for. When the data ends at the end of
+> > the URB's transfer buffer, that byte is written behind the buffer.
+> > 
+> > Enumerating a device is enough to trigger it. The USB core reads the
+> > configuration descriptor header into a 9-byte kmalloc() buffer and the
+> > driver stores 10 bytes. An SH7785LCR board booted with slub_debug=FZPU
+> > reports:
+> > 
+> >   [kmalloc Redzone overwritten] 0x820c4229-0x820c4229 @offset=553. First byte 0x9 instead of 0xcc
+> >   BUG kmalloc-32 (Not tainted): Object corrupt
+> >   Allocated in usb_get_configuration+0x12c/0x11d8 age=51 cpu=0 pid=10
+> >   Object   820c4220: 09 02 20 00 01 01 00 80 fa 09 cc cc cc cc cc cc
+> > 
+> > Odd-sized HID report descriptors are overrun in the same way. Without
+> > slab debugging the byte ends up in the unused tail of a kmalloc() object.
+> > A transfer buffer that is embedded in a larger object has the byte after
+> > it overwritten.
+> > 
+> > Section 2.8.5 of the R8A66597 datasheet tells software to discard the
+> > excess byte of the last 16-bit FIFO read when DTLN is odd. Read only the
+> > whole words into the buffer. Read the last word into a temporary and
+> > store only its first byte. Use ioread16_rep() for that word as well, so
+> > that the byte is taken in the same byte order as the words before it.
+> > 
+> > Fixes: 5d3043586db4 ("USB: r8a66597-hcd: host controller driver for R8A66597")
+> > Cc: stable@vger.kernel.org
+> > Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+> > Closes: https://lore.kernel.org/linux-sh/3bd32eaf159db61ed1d423e1d52a869b3689c682.camel@physik.fu-berlin.de/
+> > Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+> > Assisted-by: LLM
+> > Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+> > ---
+> > 
+> > v2:
+> > - Simplify the handling of the last byte as suggested by Geert: no count
+> >   variable, len & 1, and a plain byte store instead of a 1-byte memcpy().
+> > - Reword the commit message and add the SLUB report from Adrian's board.
+> > - Add Adrian's Tested-by. It was given for v1. The FIFO accesses are the
+> >   same in v2, only the copy of the last byte changed.
+> > 
+> > v1: https://lore.kernel.org/r/20261002213225.27834-1-kmehltretter@gmail.com/
+> > 
+> > Adrian tested v1 on an SH7785LCR board. I tested v2 on a custom QEMU
+> > model of the board with 32-bit and 29-bit kernels and slub_debug=FZPU.
+> > Both report the overflow without the patch and not with it.
+> > 
+> >  drivers/usb/host/r8a66597.h | 11 +++++++++--
+> >  1 file changed, 9 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/usb/host/r8a66597.h b/drivers/usb/host/r8a66597.h
+> > --- a/drivers/usb/host/r8a66597.h
+> > +++ b/drivers/usb/host/r8a66597.h
+> > @@ -179,8 +179,15 @@ static inline void r8a66597_read_fifo(struct r8a66597 *r8a66597,
+> >  			       len & 0x03);
+> >  		}
+> >  	} else {
+> > -		len = (len + 1) / 2;
+> > -		ioread16_rep(fifoaddr, buf, len);
+> > +		ioread16_rep(fifoaddr, buf, len / 2);
+> > +
+> > +		if (len & 1) {
+> > +			u16 tmp;
+> > +
+> > +			/* Keep the byte order of the string read above. */
+> > +			ioread16_rep(fifoaddr, &tmp, 1);
+> > +			((u8 *)buf)[len - 1] = *(u8 *)&tmp;
+> > +		}
+> >  	}
+> >  }
+> >  
 > 
-> Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
-> Cc: stable@vger.kernel.org
+> Are you going to pick this up through your tree or shall I pick this up through
+> the sh-linux tree?
 
-For the coldfire changes:
-
-Acked-by: Greg Ungerer <gerg@linux-m68k.org>
-
-Regards
-Greg
-
-
-
-> ---
->  arch/arm/kernel/bios32.c           | 5 ++---
->  arch/m68k/coldfire/pci.c           | 3 +--
->  arch/mips/pci/pci-legacy.c         | 5 ++---
->  arch/sh/drivers/pci/pci.c          | 3 +--
->  drivers/parisc/lba_pci.c           | 7 ++-----
->  drivers/pci/hotplug/acpiphp_glue.c | 3 +--
->  drivers/pci/setup-bus.c            | 7 +++++++
->  drivers/pcmcia/cardbus.c           | 3 +--
->  include/linux/pci.h                | 1 +
->  9 files changed, 18 insertions(+), 19 deletions(-)
-> 
-> diff --git a/arch/arm/kernel/bios32.c b/arch/arm/kernel/bios32.c
-> index ac0e890510da..555bfb091d30 100644
-> --- a/arch/arm/kernel/bios32.c
-> +++ b/arch/arm/kernel/bios32.c
-> @@ -510,15 +510,14 @@ void pci_common_init_dev(struct device *parent, struct hw_pci *hw)
->  		/*
->  		 * We insert PCI resources into the iomem_resource and
->  		 * ioport_resource trees in either pci_bus_claim_resources()
-> -		 * or pci_bus_assign_resources().
-> +		 * or pci_bus_size_and_assign_resources().
->  		 */
->  		if (pci_has_flag(PCI_PROBE_ONLY)) {
->  			pci_bus_claim_resources(bus);
->  		} else {
->  			struct pci_bus *child;
->  
-> -			pci_bus_size_bridges(bus);
-> -			pci_bus_assign_resources(bus);
-> +			pci_bus_size_and_assign_resources(bus);
->  
->  			list_for_each_entry(child, &bus->children, node)
->  				pcie_bus_configure_settings(child);
-> diff --git a/arch/m68k/coldfire/pci.c b/arch/m68k/coldfire/pci.c
-> index 5afb207ccc51..dd21c77c43a6 100644
-> --- a/arch/m68k/coldfire/pci.c
-> +++ b/arch/m68k/coldfire/pci.c
-> @@ -250,8 +250,7 @@ static int __init mcf_pci_init(void)
->  	rootbus->resource[0] = &mcf_pci_io;
->  	rootbus->resource[1] = &mcf_pci_mem;
->  
-> -	pci_bus_size_bridges(rootbus);
-> -	pci_bus_assign_resources(rootbus);
-> +	pci_bus_size_and_assign_resources(rootbus);
->  	pci_bus_add_devices(rootbus);
->  	return 0;
->  }
-> diff --git a/arch/mips/pci/pci-legacy.c b/arch/mips/pci/pci-legacy.c
-> index dae6dafdd6e0..ec0e42d9a895 100644
-> --- a/arch/mips/pci/pci-legacy.c
-> +++ b/arch/mips/pci/pci-legacy.c
-> @@ -129,15 +129,14 @@ static void pcibios_scanbus(struct pci_controller *hose)
->  	/*
->  	 * We insert PCI resources into the iomem_resource and
->  	 * ioport_resource trees in either pci_bus_claim_resources()
-> -	 * or pci_bus_assign_resources().
-> +	 * or pci_bus_size_and_assign_resources().
->  	 */
->  	if (pci_has_flag(PCI_PROBE_ONLY)) {
->  		pci_bus_claim_resources(bus);
->  	} else {
->  		struct pci_bus *child;
->  
-> -		pci_bus_size_bridges(bus);
-> -		pci_bus_assign_resources(bus);
-> +		pci_bus_size_and_assign_resources(bus);
->  		list_for_each_entry(child, &bus->children, node)
->  			pcie_bus_configure_settings(child);
->  	}
-> diff --git a/arch/sh/drivers/pci/pci.c b/arch/sh/drivers/pci/pci.c
-> index 878a27a1acfb..c91ca8f4cb1c 100644
-> --- a/arch/sh/drivers/pci/pci.c
-> +++ b/arch/sh/drivers/pci/pci.c
-> @@ -81,8 +81,7 @@ static void pcibios_scanbus(struct pci_channel *hose)
->  		need_domain_info = 1;
->  	}
->  
-> -	pci_bus_size_bridges(hose->bus);
-> -	pci_bus_assign_resources(hose->bus);
-> +	pci_bus_size_and_assign_resources(hose->bus);
->  	pci_bus_add_devices(hose->bus);
->  }
->  
-> diff --git a/drivers/parisc/lba_pci.c b/drivers/parisc/lba_pci.c
-> index 5197a3c93c70..39ab93ba458b 100644
-> --- a/drivers/parisc/lba_pci.c
-> +++ b/drivers/parisc/lba_pci.c
-> @@ -1639,11 +1639,8 @@ lba_driver_probe(struct parisc_device *dev)
->  	if (is_pdc_pat()) {
->  		/* assign resources to un-initialized devices */
->  
-> -		DBG_PAT("LBA pci_bus_size_bridges()\n");
-> -		pci_bus_size_bridges(lba_bus);
-> -
-> -		DBG_PAT("LBA pci_bus_assign_resources()\n");
-> -		pci_bus_assign_resources(lba_bus);
-> +		DBG_PAT("LBA pci_bus_size_and_assign_resources()\n");
-> +		pci_bus_size_and_assign_resources(lba_bus);
->  
->  #ifdef DEBUG_LBA_PAT
->  		DBG_PAT("\nLBA PIOP resource tree\n");
-> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
-> index 78e3effbb32d..632344f34cae 100644
-> --- a/drivers/pci/hotplug/acpiphp_glue.c
-> +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> @@ -465,8 +465,7 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
->  		max = pci_scan_bridge(bus, dev, max, 1);
->  		if (dev->subordinate) {
->  			pcibios_resource_survey_bus(dev->subordinate);
-> -			pci_bus_size_bridges(dev->subordinate);
-> -			pci_bus_assign_resources(dev->subordinate);
-> +			pci_bus_size_and_assign_resources(dev->subordinate);
->  		}
->  	}
->  }
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index ed16ef7c26fa..29ec9ba59d92 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
-> @@ -2492,3 +2492,10 @@ void pci_assign_unassigned_bus_resources(struct pci_bus *bus)
->  	__pci_bus_assign_resources(bus, &add_list, NULL);
->  }
->  EXPORT_SYMBOL_GPL(pci_assign_unassigned_bus_resources);
-> +
-> +void pci_bus_size_and_assign_resources(struct pci_bus *bus)
-> +{
-> +	pci_bus_size_bridges(bus);
-> +	__pci_bus_assign_resources(bus, NULL, NULL);
-> +}
-> +EXPORT_SYMBOL_GPL(pci_bus_size_and_assign_resources);
-> diff --git a/drivers/pcmcia/cardbus.c b/drivers/pcmcia/cardbus.c
-> index 5e5cf2c3e2c8..19df3f9228a7 100644
-> --- a/drivers/pcmcia/cardbus.c
-> +++ b/drivers/pcmcia/cardbus.c
-> @@ -81,8 +81,7 @@ int __ref cb_alloc(struct pcmcia_socket *s)
->  	/*
->  	 * Size all resources below the CardBus controller.
->  	 */
-> -	pci_bus_size_bridges(bus);
-> -	pci_bus_assign_resources(bus);
-> +	pci_bus_size_and_assign_resources(bus);
->  	cardbus_config_irq_and_cls(bus, s->pci_irq);
->  
->  	/* socket specific tune function */
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index aa3765a20a96..d89aeb7c9ff7 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -1569,6 +1569,7 @@ resource_size_t pcibios_retrieve_fw_addr(struct pci_dev *dev, int idx);
->  void pci_bus_assign_resources(const struct pci_bus *bus);
->  void pci_bus_claim_resources(struct pci_bus *bus);
->  void pci_bus_size_bridges(struct pci_bus *bus);
-> +void pci_bus_size_and_assign_resources(struct pci_bus *bus);
->  int pci_claim_resource(struct pci_dev *, int);
->  int pci_claim_bridge_resource(struct pci_dev *bridge, int i);
->  void pci_assign_unassigned_resources(void);
-
+I'll grab it now, thanks.
