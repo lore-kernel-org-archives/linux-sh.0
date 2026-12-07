@@ -1,97 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796600361;
-	b=SKzCI6EFH9WcAzMFnCQA4Chr7K63m3BsmtP5rHh7iWuLkX2qNTEo/OQ1TxaycmyA+2yY
-	 l65jrNq5T8HtAAMrvECQC4lR6SPQR/cSfpEwOmDSzW9Jf8oHcvdazGiohbI+julqt73b6
-	 oIZLFvgJnj2o6T2Qe3S+gZCEmO9rfvZZbP3UTmipBfIY/eQ/2YBw8lCMnPLijououAtbc
-	 poDQk594S8ztvztMPgzK/opbxcOmYPKL4MfPm2s3ZK1uNSkxiV2G0QmTCtv4h5qAJ7TjQ
-	 CxQx8bU8zLhN2cZ8WSlemvV2tYh/YTMWejzFTtLRArTPxKKL81op303T69KtDZfCkww==
+	t=1796619833;
+	b=AbErKYWaQlKMA5OYizVzZxFESMNG4jbuXwuzjstXvi95w9uiwCaSMMcAPhTf/24wSpD7
+	 k+QwOYO2gr9JHesa18bSk8HxZ3eEkl2LK7Hbqfacz+iYZsHwnLqdqULVuha/KXLTNE57W
+	 47t5gD/2YjwSKkPXVS8HHg0ZbhAt6ql7x2DPIivOGmgXBXgOfxGtfc1sEh7g0OA6bMwGw
+	 tvJZpzSzjNSokKyM5OWfTsXmRRQACekIOh+9g79mqLGwZOgzaLpG+oupkatWt8lSKf65a
+	 UrKBE01cgk70Q/W1ETFel22mnseOdpOKelrtABtnSuuplaOrQAXCn1Y9wow08kN2RDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796600361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619833;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vPuF7QQLxJaJMmw5FwyjU+9ciGhQpUFaTkSepGpVRuc=;
-	b=TWtnlSpR7OtDKgqxG9AYyMW393K3fv3lNT0rVynpUGJw+1pqPldtYsJfwO09pHUI17sm
-	 LqtsnQQyTLfNm9zHvj8Ql5zD4lQPhUVZOh7Q4nV7TG4YLec9wTJ49wbQh7uA7fLljSTkq
-	 +njSEKFL89qeH2Ov/KwofNDfBK4hWX9BkueBhkW1tdP9FZTtCQkqDl/hBYWAi+Rn3CETJ
-	 sX0mmUlesSxfsXHGq9A/MoxlkXm9Wp+js4uG+ZHdv+EYaoUgINWA7DORN2l8MI5JnxS56
-	 zXV6rmE5dlycnJujegNT+GuRZ+zkwk/92LaoCHOLCDWzLS0scCz2UPTMBxTKaM+b9YQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+	b=lx8xzNqbBZdOxSzYphZKQETJVBrTbeVriEKBYzLt7wXUvuCdonjjZwOMc/+2ClHzgu6i
+	 2NtF+i9FlEOltgcgttxbo6f/VOnlB32iyJaSuAfOLi2LH3O50RpsokkF6hG+WbKWYB+bq
+	 ImWl3QxmtWo8i6MgFhPYqh7Y1GiDRWCQAUojSaERgEpRyOg6Kz1bWyRkV0m783Zcs9YtS
+	 ZgiCf5/ORfQuYFKih2d/AkQ4QMmxwlXBYddU33unLViXPwqMb6lNQLmU788mj+Ac6n3M3
+	 F+tI/qA4CB3+3+Rvc3Il46DQb5qBt9eP8CUIlnUTP2MuJrffSsZCIJeF/tX7HThUEsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hw0kTT7T;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPn4n4Yy;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E372606A31F
-	for <linux-sh@vger.kernel.org>; Sun,  6 Dec 2026 23:39:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E372606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7834606A333
+	for <linux-sh@vger.kernel.org>; Mon,  7 Dec 2026 05:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7834606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hw0kTT7T
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso32588215e9.0
-        for <linux-sh@vger.kernel.org>; Sun, 06 Dec 2026 15:39:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPn4n4Yy
+Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso23142795ad.0
+        for <linux-sh@vger.kernel.org>; Sun, 06 Dec 2026 21:03:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796600360; x=1797205160; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vPuF7QQLxJaJMmw5FwyjU+9ciGhQpUFaTkSepGpVRuc=;
-        b=hw0kTT7Tioj9Mj82fF22Npj+WEke4OKEMQBkLrvwomNGcAluy57NoTB5CkvIg140X+
-         nB94ROH4sFrdFFvpiHRP8qSbfVoSUo1kX+6NDcMqaqwG2HSVR/QEftkuzLDDE9Qk/giN
-         CjUfh4Mp0Rw3ImcWLgfhyPD73pYlPlBBHOd5/ASVn0zieyNHvxh7dXbzZ0rxIOTLrqyt
-         FEet4lLKkd6Ul2PzEcuJnpi/E1N0zFY2hC4ImbyooT7KSsW8SWrAnyoUSgS3C/uD6J5C
-         7CGEmlhqDw7Wy4G3rr78A0hXFQzn7sDgPWjIFzoNakOSIouqxJ0PT/Yhh0o1iqRz/x1T
-         2jTA==
+        d=gmail.com; s=20260707; t=1796619832; x=1797224632; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=sPn4n4YyDWuggzXDEhf8Tw5k832cKCxZH8e3d3zQoho9uTxlOAShcOWP1jGIMM99lQ
+         WAzEQ4RTSqyFQk5ZNXHf/eRmgjlfuKAY3OhasZ7ylO93wsLLItPbf4LlEGOv2f29eaUo
+         HQULTY6tSVQ6Eetp77B9DWwH7n8oAZINgADEwc0QX1QuHUEmErLkNj/AfuXx97rt3S5z
+         T594o2XilVvdgTuTRZ4hCEVVvBPcTxoqP8QuJ/M0mTBnGCMGtz8sVTY13OBmmlKN7+wB
+         iWwMk0uGeMrJzpyMd1UnABpUMKUfa2m2y9gltujtygcoAWNNtWuEexBUPiMa1wXGexh3
+         u3hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796600360; x=1797205160;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vPuF7QQLxJaJMmw5FwyjU+9ciGhQpUFaTkSepGpVRuc=;
-        b=dWcJL7yB1DWpyYiOtLVReZKcQ+waiYxtrkCgoaMWG926pIuAnJ04pBX47urulwVqKu
-         JIZlWgOng3WpLcTojV7/FG7crbgZ8gEI+RGEabs6/EGPvZzS/ZKmgJExfom989As/dVy
-         y2YRbhsCNL9u7yn0+IDLKy+3aBDeLzMf2eZcmzupvBncqMAB7BQx5q69dnU0LnYS7ylT
-         GACYU63dg4cqosOVQVLmi/bnn9W3McXyu0BLIygcbudfW9CX1cRnj9B9jT6AJ3b2ei/B
-         hnUqMXLFed1dpqcZ/1dxE9JgVrINzvhqBfH+eZ/LOiY87UGM17K0tnKOMFlj+1pKWYrn
-         BDQQ==
-X-Forwarded-Encrypted: i=1; AL+hErGsf25Z7HAu8HAcgbEx2+icdDzTMASltXbib+jijGG3TAtCJTGRqg9+5tDWuPiP0zY+LBZQ57mtUQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8r2MW/K6hp1UV5cnomapBcNbl9jVLe1Q40OBpGNPPi/nsiGPca
-	0U1LBzhIipZa7th+7js+zf2B7yaTV4Qi45xpdP1S8j/avvZdmEzV5Y1L
-X-Gm-Gg: AZFdTZfddGZ3wVZkqI6iswboXMDSGbIwezzxlq1sGTQzDm/L/AZMnisNyf/U2zXgWNc
-	OpVK9ewaMBD+VvKvZImmBG1w06eqRsmmbkQ6nK++lqLgms3rr8foWqXRELT3Q7akaRhPPkrMif4
-	zzwv/ca4COOhZzTubyCLpq0/TJlHVt5eDsxZ/RKIiq9w8f6WvBG3F78qrDl+XxiadlNi3+tOKWX
-	/ObVSAlGJug9CEENwXcbJJacgwsRRggICA2PPWrBGpcCabwtcHT99Pyuu76Kk/FFBjXI/cuKmpQ
-	nJmGxnqeYn+zaphQSBdjfe4hjU3Ok63VbhDz1/ERW/U21/dORtdqhBOuBLfwcGXoVSUCBgqIcTj
-	wDq32VE61BZba3Pco2+eLRtrfw844VokpJ5zKTrA/5Kf8SLFKVZ/KitwjUMfP5Uckfq5+mbBvCD
-	klqzFZrluF+U+Zk7VBJPG7Pl7IlyAZEK37tkXw7BH6SJSiYqkwb2YdWxpKFxmilTHFrUuVo8q16
-	EjXzlreqyuZCz7S1VpMXWqzc8qO6AsBrmB6/CxhudxvdcYRg+Dx8v2L830iMiq9+R5lRwEGMg1E
-	hx9Yj0T4o0QadjIBx+yBSdeui9sg33xEGgmIbloNYuao2jF7io/QEmvujYiAqqbVAlKrIpu1PT7
-	yW/ZyO86Pt9ffAu2B3bI/RjyCq7ea2o9yGsgG
-X-Received: by 2002:a05:600c:37cd:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbeb89471bmr195735465e9.7.1796600359776;
-        Sun, 06 Dec 2026 15:39:19 -0800 (PST)
-Received: from nixos-office (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17c1104sm117723415e9.2.2026.12.06.15.39.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:39:19 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-To: ysato@users.sourceforge.jp,
-	dalias@libc.org,
-	glaubitz@physik.fu-berlin.de
-Cc: arnd@arndb.de,
-	geert@linux-m68k.org,
-	linux-sh@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] sh: cleanup dead head_64.S
-Date: Sun,  6 Dec 2026 23:39:15 +0000
-Message-ID: <20261206233915.3613110-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796619832; x=1797224632;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=PlUur/2osokxvx8EzCZ2NQzIQR+9q14zzL3aZqZWzv+/LCJ8MBNWq/MQpIfb2UGytZ
+         Jpud+y5lkmGw8TBDjy1R7S/pFlggX/AIQpNUvbsgoBYbs9PXQkTBul+BGWn8b1/PoVhc
+         3zYmHWQTbaFikX8vuLz7l5QCuOHmUyU95YfCGYWAJiKiA7CpSynXnbNn/cIJJ2MZTebx
+         XANlO++30A2b420b08G+EhIdztbNPHV12x7R+6fAES4g7MHOUTaqguU/xQvYb2gInO6o
+         xS24fIhqQPPSJm1NQt9oVRJhoIUHy1QL5acfeJOncXr7HM2oKtCOj7pN2pCFvX0osTK/
+         r+pw==
+X-Forwarded-Encrypted: i=1; AL+hErHBOBt5fdOFikJSJk6CShrqcHPhaxKdkXDKHNN5x+LNw5/uNkwAjwCoaIoexeBOi/LLpxvzVHuxjg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvfJp1Mw7B1WbMF2AXbs7YTWZAxzAVMd2JJfwVNvWAKmOs1bto
+	4dNIw/3O39dPx3Q2ZSGLk3zxCT5AMFQnsrNSdGQM4Tdog86XaiBKBR2J
+X-Gm-Gg: AZFdTZflJFhgnB2NRivggDyy2Cnf8zqJ0nhFWAgXOUvRg7WK14xN+wwHM1ge2t7OBWG
+	rgoqyBK29dPbZHPr8b+zrGHVZVTz/0AzAPQBF5OU/eKd86/cEz/23OKnbh0X8cNhrENrj29fPCd
+	IeEL9PrTeW/WRMKyRmvhtJmQrPRvRezvP9U0EQ/bMsTzMXcxAYn/UFVUdmszztLpZgQiKZWpwP3
+	jKX0AlqmbsMEVYcJ3D8IaaTNouByh5JhF4qfZXYg5+JVm0kBGiGK5AuVXqWUxPXl5q4pnh39nbg
+	teBQ7ZJGFnvGG6dch29zWUaj//p36pfdXh4+sJfWtmq7l83m3/GWVqSFqVVrNBPWD8P3LcMdFdR
+	uKbbUEPJb88ggCfUXQ4Izy77cVWXmx545doz5fDUjIo26o7VnFkBo4CskAFB/30sVryryGmkDXi
+	9aD1QuLhTFiqAoI5uZK73ulsC9U/bXz1tXsO3OXzlgpOBQBuAbjpm+1RCSQyGb5Cd88BIoV3PAe
+	ZiUMUi9eMm4HSBf7+5Ky/5lm1kZAKCdOz6Osm7RpOTdgMQP2RrvpakVOFp26z2SU5UWVP/xJg6V
+	kl81uQUeyGD2IlkGN4PNakT6mV8QvtaibSgcVpr03/CbN48g9biRzTnPddkAL7e37aNUaogHNja
+	/qkxHsDJbSs5dsj6VxFEcqbAJt2raEFKs4mDu9MznMXQMUoqabPE2hjSqQTeeQCzAXYpt4t/3d2
+	piqb6LQ6nMSzIvKAMZTHt5K+eN7UQzKYI=
+X-Received: by 2002:a17:90b:580b:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b5e069afa9mr8908694a91.60.1796619832180;
+        Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm20456871a91.10.2026.12.06.21.03.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 21:03:51 -0800 (PST)
+Message-ID: <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
+Date: Sun, 6 Dec 2026 21:03:46 -0800
 X-Mailing-List: linux-sh@vger.kernel.org
 List-Id: <linux-sh.vger.kernel.org>
 List-Post: <mailto:linux-sh@vger.kernel.org>
@@ -101,188 +94,123 @@ List-Unsubscribe: <mailto:linux-sh+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sh+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC net-next] ppp: remove BSD-Compress support
+To: Qingfang Deng <qingfang.deng@linux.dev>,
+ Russell King <linux@armlinux.org.uk>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ "David S. Miller" <davem@davemloft.net>,
+ Andreas Larsson <andreas@gaisler.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "Borislav Petkov (AMD)" <bp@alien8.de>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Ryota Sakamoto <sakamo.ryota@gmail.com>,
+ Fernando Fernandez Mancera <fmancera@suse.de>,
+ Paolo Pisati <p.pisati@gmail.com>, Kir Chou <note351@hotmail.com>,
+ Jan Kara <jack@suse.cz>, "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+ Catalin Iacob <iacobcatalin@gmail.com>,
+ Stephen Hemminger <stephen@networkplumber.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jes Sorensen <jes@trained-monkey.org>,
+ Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+ Carlos Bilbao <carlos.bilbao@kernel.org>,
+ David Christensen <drc@linux.ibm.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Niklas Schnelle <schnelle@linux.ibm.com>, Mete Durlu <meted@linux.ibm.com>,
+ Halil Pasic <pasic@linux.ibm.com>, Sabrina Dubroca <sd@queasysnail.net>,
+ Julian Braha <julianbraha@gmail.com>, Breno Leitao <leitao@debian.org>,
+ Taegu Ha <hataegu0826@gmail.com>, Norbert Szetei <norbert@doyensec.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
+ linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
+ sparclinux@vger.kernel.org, netdev@vger.kernel.org,
+ linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Paul Mackerras <paulus@ozlabs.org>,
+ Julius Bairaktaris <julius@bairaktaris.de>, Roman Smirnov
+ <r.smirnov@omp.ru>, Sergey Shtylyov <s.shtylyov@omp.ru>,
+ Linux Verification Center <lvc-project@linuxtesting.org>
+References: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-arch/sh/boot/compressed/head_64.S has been dead code since
-commit 37744feebc08 (“sh: remove sh5 support”) when the Makefile made
-head_32.o build unconditionally.
+On 10/27/26 23:33, Qingfang Deng wrote:
+> The BSD-Compress decoder assumes that accm is 32 bits, but declares it
+> as unsigned long. On 64-bit systems, consumed code bits survive the
+> left shift and corrupt the next code. An x86-64 PPP-over-PTY loopback
+> test reproduces a fatal bad-code error on the first compressed packet.
+> 
+> pppd normally requests Deflate in preference to BSD-Compress when both
+> methods can be negotiated. If BSD-Compress is selected and encounters
+> this fatal error, pppd disables compression and logs:
+> 
+>    Lost compression sync: disabling compression
+> 
+> The link remains up and traffic can continue uncompressed.
+> 
+> The core compression routine has remained unchanged since Linux 2.1.67
+> (1997), and the decompression routine since its introduction in Linux
+> 1.3.33 (1995). Later changes have updated module integration and
+> lifetime handling, kernel APIs, allocation hardening, metadata and code
+> organization, without correcting the decoder's accumulator width.
+> 
+> A related problem was reported in 2024, when review suggested using
+> unsigned int. The decoder still uses unsigned long. The PPP protocol
+> drivers and compressors are orphaned.
+> 
+> Retire the optional and unmaintained BSD-Compress codec and remove its
+> Kconfig and Kbuild entries and defconfig/selftest selections. Remove the
+> unused internal DO_BSD_COMPRESS definition. Preserve the UAPI protocol
+> definitions and generic compressor interface. Deflate and MPPE support
+> are unchanged.
+> 
+> With the optional BSD codec absent, PPPIOCSCOMPRESS returns -EINVAL.
+> pppd already probes kernel support and disables BSD-Compress negotiation
+> when the probe fails.
+> 
+> OpenAI Codex assisted with the commit message, cleanup, and PTY testing.
+> 
+> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
+> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
+Hi, Qingfang,
 
-Geert and Arnd agreed during review of that patch to delete this file [1],
-but it seems this was accidentally missed.
+Thanks for this cleanup. I wonder if this is a record for the longest 
+broken feature that went unnoticed by users...
 
-Link: https://lore.kernel.org/all/CAK8P3a1gestyLni0Jem56=u6u=StN2VzSi_2osqRVSkGfO5wYw@mail.gmail.com/ [1]
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
----
- arch/sh/boot/compressed/head_64.S | 159 ------------------------------
- 1 file changed, 159 deletions(-)
- delete mode 100644 arch/sh/boot/compressed/head_64.S
+There is a remaining reference to BSD-Compress in documentation:
+Documentation/networking/ppp_generic.rst:(Deflate or BSD-Compress 
+compression), as appropriate.  After this
 
-diff --git a/arch/sh/boot/compressed/head_64.S b/arch/sh/boot/compressed/head_64.S
-deleted file mode 100644
-index 9993113c6713..000000000000
---- a/arch/sh/boot/compressed/head_64.S
-+++ /dev/null
-@@ -1,159 +0,0 @@
--/*
-- * This file is subject to the terms and conditions of the GNU General Public
-- * License.  See the file "COPYING" in the main directory of this archive
-- * for more details.
-- *
-- * arch/shmedia/boot/compressed/head.S
-- *
-- * Copied from
-- *   arch/shmedia/kernel/head.S
-- * which carried the copyright:
-- *   Copyright (C) 2000, 2001  Paolo Alberelli
-- *
-- * Modification for compressed loader:
-- *   Copyright (C) 2002 Stuart Menefy (stuart.menefy@st.com)
-- */
--#include <asm/cache.h>
--#include <asm/tlb.h>
--#include <cpu/mmu_context.h>
--#include <cpu/registers.h>
--
--/*
-- * Fixed TLB entries to identity map the beginning of RAM
-- */
--#define MMUIR_TEXT_H	0x0000000000000003 | CONFIG_MEMORY_START
--			/* Enabled, Shared, ASID 0, Eff. Add. 0xA0000000 */
--#define MMUIR_TEXT_L	0x000000000000009a | CONFIG_MEMORY_START
--			/* 512 Mb, Cacheable (Write-back), execute, Not User, Ph. Add. */
--
--#define MMUDR_CACHED_H	0x0000000000000003 | CONFIG_MEMORY_START
--			/* Enabled, Shared, ASID 0, Eff. Add. 0xA0000000 */
--#define MMUDR_CACHED_L	0x000000000000015a | CONFIG_MEMORY_START
--			/* 512 Mb, Cacheable (Write-back), read/write, Not User, Ph. Add. */
--
--#define	ICCR0_INIT_VAL	ICCR0_ON | ICCR0_ICI		/* ICE + ICI */
--#define	ICCR1_INIT_VAL	ICCR1_NOLOCK			/* No locking */
--
--#define	OCCR0_INIT_VAL	OCCR0_ON | OCCR0_OCI | OCCR0_WB	/* OCE + OCI + WB */
--#define	OCCR1_INIT_VAL	OCCR1_NOLOCK			/* No locking */
--
--	.text
--
--	.global	startup
--startup:
--	/*
--	 * Prevent speculative fetch on device memory due to
--	 * uninitialized target registers.
--	 * This must be executed before the first branch.
--	 */
--	ptabs/u	r63, tr0
--	ptabs/u	r63, tr1
--	ptabs/u	r63, tr2
--	ptabs/u	r63, tr3
--	ptabs/u	r63, tr4
--	ptabs/u	r63, tr5
--	ptabs/u	r63, tr6
--	ptabs/u	r63, tr7
--	synci
--
--	/*
--	 * Set initial TLB entries for cached and uncached regions.
--	 * Note: PTA/BLINK is PIC code, PTABS/BLINK isn't !
--	 */
--	/* Clear ITLBs */
--	pta	1f, tr1
--	movi	ITLB_FIXED, r21
--	movi	ITLB_LAST_VAR_UNRESTRICTED+TLB_STEP, r22
--1:	putcfg	r21, 0, r63		/* Clear MMUIR[n].PTEH.V */
--	addi	r21, TLB_STEP, r21
--        bne	r21, r22, tr1
--
--	/* Clear DTLBs */
--	pta	1f, tr1
--	movi	DTLB_FIXED, r21
--	movi	DTLB_LAST_VAR_UNRESTRICTED+TLB_STEP, r22
--1:	putcfg	r21, 0, r63		/* Clear MMUDR[n].PTEH.V */
--	addi	r21, TLB_STEP, r21
--        bne	r21, r22, tr1
--
--	/* Map one big (512Mb) page for ITLB */
--	movi	ITLB_FIXED, r21
--	movi	MMUIR_TEXT_L, r22	/* PTEL first */
--	putcfg	r21, 1, r22		/* Set MMUIR[0].PTEL */
--	movi	MMUIR_TEXT_H, r22	/* PTEH last */
--	putcfg	r21, 0, r22		/* Set MMUIR[0].PTEH */
--
--	/* Map one big CACHED (512Mb) page for DTLB */
--	movi	DTLB_FIXED, r21
--	movi	MMUDR_CACHED_L, r22	/* PTEL first */
--	putcfg	r21, 1, r22		/* Set MMUDR[0].PTEL */
--	movi	MMUDR_CACHED_H, r22	/* PTEH last */
--	putcfg	r21, 0, r22		/* Set MMUDR[0].PTEH */
--
--	/* ICache */
--	movi	ICCR_BASE, r21
--	movi	ICCR0_INIT_VAL, r22
--	movi	ICCR1_INIT_VAL, r23
--	putcfg	r21, ICCR_REG0, r22
--	putcfg	r21, ICCR_REG1, r23
--	synci
--
--	/* OCache */
--	movi	OCCR_BASE, r21
--	movi	OCCR0_INIT_VAL, r22
--	movi	OCCR1_INIT_VAL, r23
--	putcfg	r21, OCCR_REG0, r22
--	putcfg	r21, OCCR_REG1, r23
--	synco
--
--	/*
--	 * Enable the MMU.
--	 * From here-on code can be non-PIC.
--	 */
--	movi	SR_HARMLESS | SR_ENABLE_MMU, r22
--	putcon	r22, SSR
--	movi	1f, r22
--	putcon	r22, SPC
--	synco
--	rte				/* And now go into the hyperspace ... */
--1:					/* ... that's the next instruction ! */
--
--	/* Set initial stack pointer */
--	movi	datalabel stack_start, r0
--	ld.l	r0, 0, r15
--
--	/*
--	 * Clear bss
--	 */
--	pt	1f, tr1
--	movi	datalabel __bss_start, r22
--	movi	datalabel _end, r23
--1:	st.l	r22, 0, r63
--	addi	r22, 4, r22
--	bne	r22, r23, tr1
--
--	/*
--	 * Decompress the kernel.
--	 */
--	pt	decompress_kernel, tr0
--	blink	tr0, r18
--
--	/*
--	 * Disable the MMU.
--	 */
--	movi	SR_HARMLESS, r22
--	putcon	r22, SSR
--	movi	1f, r22
--	putcon	r22, SPC
--	synco
--	rte				/* And now go into the hyperspace ... */
--1:					/* ... that's the next instruction ! */
--
--	/* Jump into the decompressed kernel */
--	movi	datalabel (CONFIG_MEMORY_START + 0x2000)+1, r19
--	ptabs	r19, tr0
--	blink	tr0, r18
--
--	/* Shouldn't return here, but just in case, loop forever */
--	pt	1f, tr0
--1:	blink	tr0, r63
--- 
-2.56.1
+If you fix that (just replace it with "Deflate compression or MPPE 
+encryption"):
+Reviewed-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
+Ethan
