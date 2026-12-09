@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764918;
-	b=E3Dwv1jc/JNsT8aYefk7S9hp/ZETTIJyb3O2+sKnjuo2UbI+FLYI4jwDVE0Z22HyVchj
-	 WXtV7MqdYRoBV65qIE1B7H0NuUQQixo1sYF2oTO6BteBPiGt9057lLV+7XT5OKvLxuvPg
-	 ZAouhUUlB3nFPvMD3vMcyV+j/Y/Vpv9t8hMfD0lLPCGhwoTmkzb2mju8laPILJnBRPW3G
-	 CsS4WZertS9j56vwYZFjW+JT9EIXxzSiMsf+7+MX7LcYm74Gw3+SjxVSet/XCNnPR5MxK
-	 RWXQQttYU4ZPizfa6Fghogq3PUVJkNLjIO3zP3FP4eKY9+chmscc1WosEkLFV0NQGNg==
+	t=1796811096;
+	b=4ViyYZ0dfRehJZmdcWLCjqafL/CxW5zHABDgTafZQnSreqgNpsq6saHqv12RrsH0zEMW
+	 diq1JgJV1S3WpqotZi5CMi3qZpBbODUYHkROd3WTCXHYPcvtcYtWdK/SXdOkZfyvkMX9B
+	 YW/aZODtpBHOUOL2UemudaiZtHefR5QtU4KkZx99xvxIhUNy9/mtDa861covhoRYXAkHZ
+	 u1B9ezUXKDbRzMt7tLdTxYc9D7iEeUCAH+7E6pWc31ZjxghMkUhZ4++vwa+l68m1fMBSr
+	 CG4AME90st3Pxv/Ic3u17wu5rM9GZmwZDiCruABUoAz2PGF/prCPZsX9A60W9jfqTVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764918;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YLhIkSG/e+2IMMjLWzPmg0arWcfS9RClxVZ5HTifhd4=;
-	b=2JznGS4jRtryz/UXaqKhbWuz+vcW3HaUnKrMI2eSuGdAa3es5pT3IztttD7hUl980V2+
-	 3os7EZDVf3Xi9UZYGMSL+YSc6i7XrYiA//bLaC9cXp252Sp9j8HbPmBznF25wjEsPFx+m
-	 HUL9jj7EuS1xTc/t08jT1qVI4sLVyD7hRGzz5P5X3yYKn5VzFiPn1GKgU49uTIMXTX6It
-	 DZBg+dLbcbpChw6p4pD7+MSyJ2NSednF90hdAHQ+RdkcONraX6qon3MVLZHv+ha13JLk2
-	 wm5xXKyyR3ZfVrJxpqbybzz7TphBdslMMRKBBZu/pvRkhXx8SLhfNNjuncFC3FjXPWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811096;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=pnIRHoOXnX6S5HttxiJ93f/OVTK2/AQrZOttLVbrpek=;
+	b=wGB7wfnWQ419XYB2gz3RXdCh9QhUI71fQ+dMDYM8lROPhIM6GM9WtxgXgGMSYKarQw0T
+	 M2hiz1NiixaC3vasykRIP8DTjVAVN2CikwcZz/qED99kH4fNyp0M2y6Caz91o9ZpSME6e
+	 DB6iXKI55xqYE6MPJEEQpRajKec1c26nTjSQGdfsiBTrO1dM600Rlv+twL9aiL3lHbxUA
+	 qtyiT7X+L22IUGRA4teGRGoI+G8p/o3BKNR267eLr9RkOoHB4dOQMKi6h/3IYCPcKQ7p5
+	 +K2uU1gvfDyVp7UQFCNDXOa9FRDzaRW1oyP219J6cy+8t4gpHXDGu8xpUddfPMg0k0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFdElwZ8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=mslogicmx.net;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=MvgeomWk;
+	arc=none smtp.remote-ip=54.240.8.126
+Received: from a8-126.smtp-out.amazonses.com (a8-126.smtp-out.amazonses.com [54.240.8.126])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517DE606A339;
-	Tue,  8 Dec 2026 21:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F74606A31D
+	for <linux-sh@vger.kernel.org>; Wed,  9 Dec 2026 10:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F74606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFdElwZ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C29731F0092B;
-	Tue,  8 Dec 2026 21:21:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764918;
-	bh=YLhIkSG/e+2IMMjLWzPmg0arWcfS9RClxVZ5HTifhd4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TFdElwZ8vgJ0kbHrECcdrQZ+WBt40JxA1R49+LNi4sCiq0U1bHlrEWi1D3fsgbRaP
-	 KuQouPOH9tQVJN0EuB9GUe8ChF9uO7ysLKSaaPfiJr2M6vfcwHBO4CBBBtmK/IU6B2
-	 3/RMIJSDy52P6u4BgWElxfoEcMiLal2NLMFlicTJVi0Fdf9QPCF/6mjwkN/lhKoWJv
-	 EfWrq5ZQLp5Rv5i22/gQVDlrW15bh1CUxVjgBDvP4Dw8GoRaFWREm9XFMrU4qsjVo/
-	 muJp409vrbp3hSGacgI+JofdUjPNCE+H0KTgxyszhJnkftciRLrFbEsArcdN8R4EPy
-	 IJPEb1kVxht0w==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	ojeda@kernel.org,
-	david.laight.linux@gmail.com,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
-	Guo Ren <guoren@kernel.org>,
-	linux-csky@vger.kernel.org,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	linux-mips@vger.kernel.org,
-	Yoshinori Sato <ysato@users.sourceforge.jp>,
-	Rich Felker <dalias@libc.org>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	linux-sh@vger.kernel.org
-Subject: [PATCH v4 14/31] powerpc, csky, mips, sh: Make the current accessors __always_inline
-Date: Tue,  8 Dec 2026 13:20:06 -0800
-Message-ID: <20261208212023.2149318-15-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
-References: <20261208212023.2149318-1-song@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=MvgeomWk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796811095;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=pnIRHoOXnX6S5HttxiJ93f/OVTK2/AQrZOttLVbrpek=;
+	b=MvgeomWkgA35By9ZzSScm8SR3VI5MbfPDNfJMC/tADqSDHp7BUH6HvOGcC4WTSOx
+	PJOQ9Xo750FMV6+gZa9ObDKyK7lrTTHL7l9BCzZmzqMmSWTn46kokeP6OS92xf5Ysyj
+	tJyNkNnCrrUW9G3yeP79ajts4uEsGolKLSsHP+54=
+From: Customer Billing <support@mslogicmx.net>
+To: linux-sh@vger.kernel.org
+Subject: =?UTF-8?Q?About_your_AWS_account_(?=
+ =?UTF-8?Q?suspension_12_December)=E2=80=8D=E2=80=8B?=
 X-Mailing-List: linux-sh@vger.kernel.org
 List-Id: <linux-sh.vger.kernel.org>
 List-Post: <mailto:linux-sh@vger.kernel.org>
@@ -80,95 +53,22 @@ List-Unsubscribe: <mailto:linux-sh+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sh+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010001a25a497c71-df591036-aba9-4741-8495-a3bea87e5dec-000000@email.amazonses.com>
+Date: Wed, 9 Dec 2026 10:11:35 +0000
+Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
+X-SES-Outgoing: 2026.12.09-54.240.8.126
 
-ftrace_test_recursion_trylock() reads current->trace_recursion before
-it knows whether it is safe to trace, so reading current must never be
-a traced call. On powerpc, get_current() is a plain inline function. On
-csky, mips and sh, current comes from the generic get_current(), which
-calls current_thread_info(), and current_thread_info() is a plain inline
-function. An out-of-line copy of any of these is untraced only because
-inline implies notrace.
+Hello,
 
-Make them __always_inline, which implies notrace. On the other
-architectures that support the function tracer, current is a register
-variable or get_current() is already __always_inline. No functional
-change.
+We need to let you know that your AWS account will be suspended on 12 Decem=
+ber 2026 because a recent payment did not go through.
 
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Christophe Leroy <chleroy@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: Guo Ren <guoren@kernel.org>
-Cc: linux-csky@vger.kernel.org
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org
-Cc: Yoshinori Sato <ysato@users.sourceforge.jp>
-Cc: Rich Felker <dalias@libc.org>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: linux-sh@vger.kernel.org
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- arch/csky/include/asm/thread_info.h | 2 +-
- arch/mips/include/asm/thread_info.h | 2 +-
- arch/powerpc/include/asm/current.h  | 2 +-
- arch/sh/include/asm/thread_info.h   | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+Please sign in to your AWS console to settle the balance:
 
-diff --git a/arch/csky/include/asm/thread_info.h b/arch/csky/include/asm/thread_info.h
-index fdd4f8ad45ac..a253a1e7d14d 100644
---- a/arch/csky/include/asm/thread_info.h
-+++ b/arch/csky/include/asm/thread_info.h
-@@ -42,7 +42,7 @@ struct thread_info {
- #define thread_saved_lr(tsk) \
- 	((unsigned long)(((struct switch_stack *)(tsk->thread.sp))->r15))
- 
--static inline struct thread_info *current_thread_info(void)
-+static __always_inline struct thread_info *current_thread_info(void)
- {
- 	unsigned long sp;
- 
-diff --git a/arch/mips/include/asm/thread_info.h b/arch/mips/include/asm/thread_info.h
-index 2707dad260dd..9c7ad32177f6 100644
---- a/arch/mips/include/asm/thread_info.h
-+++ b/arch/mips/include/asm/thread_info.h
-@@ -64,7 +64,7 @@ extern struct thread_info *__current_thread_info;
- register struct thread_info *__current_thread_info __asm__("$28");
- #endif
- 
--static inline struct thread_info *current_thread_info(void)
-+static __always_inline struct thread_info *current_thread_info(void)
- {
- 	return __current_thread_info;
- }
-diff --git a/arch/powerpc/include/asm/current.h b/arch/powerpc/include/asm/current.h
-index bbfb94800415..035cb715b75a 100644
---- a/arch/powerpc/include/asm/current.h
-+++ b/arch/powerpc/include/asm/current.h
-@@ -12,7 +12,7 @@ struct task_struct;
- #include <linux/stddef.h>
- #include <asm/paca.h>
- 
--static inline struct task_struct *get_current(void)
-+static __always_inline struct task_struct *get_current(void)
- {
- 	struct task_struct *task;
- 
-diff --git a/arch/sh/include/asm/thread_info.h b/arch/sh/include/asm/thread_info.h
-index 471db5173036..55b2b12c321e 100644
---- a/arch/sh/include/asm/thread_info.h
-+++ b/arch/sh/include/asm/thread_info.h
-@@ -63,7 +63,7 @@ struct thread_info {
- register unsigned long current_stack_pointer asm("r15") __used;
- 
- /* how to get the thread information struct from C */
--static inline struct thread_info *current_thread_info(void)
-+static __always_inline struct thread_info *current_thread_info(void)
- {
- 	struct thread_info *ti;
- #if defined(CONFIG_CPU_HAS_SR_RB)
--- 
-2.53.1-Meta
+https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
+l.html?ref=3Dbilling&utm_medium=3Daccount-notice
 
+Kind regards,
+Customer Billing Team=E2=80=8C=E2=80=8B
