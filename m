@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930922;
-	b=iVUtX/MoX17Q3wuIok5l3R+Jst9Lb74p56PIJwyjBzS3pXT4KGfw4JtEdRfFl6M2HN1l
-	 fUShyPuZtCkUI9ztE4WpDYTZlkZf3dsW1lo28KMz4t2JqlNyfKQ7Gybk9FL09IMx2MZLU
-	 XXZMy8/mOvq/BQfe3HJzBvYCXNA5lk7Zogq7Kc799k3QWdYoiTdK1yLFp4KlAUCJMFb7J
-	 /n03/cJ3FnB4vuksbVHe2P/e8nf4h6AX+o9l7eOjxmbuayWDsg9C7ZlrvGsgjSn2+xLXT
-	 qzzaIlXBTz3w5dhhsPwI1Rc13CmEzk4IAjDKPWbp6NIxf8eJJqVzi7nEFDk9OnHl1pg==
+	t=1796930924;
+	b=r0TqOo8BVo8lZrXjPsGCqIDF28SCF8sa5LiFR9+os+yvIVvVIj0p9CMZpKN+FqDBlQu4
+	 rPd+ZITWJ0RARB3lY3o+kh/NtyZhV4Zcqocx3I+x9y5UpYMWPy+PBYiWyTbLagVqTcrf9
+	 YCe3Hsg82wsY4oWbjIyD6IKV6bm75iDBzDVWQMRcO9mGKAaCsBsmxBf3uFNFvtXYrf1FZ
+	 CnLvDoVGXxUAzX3C1LK3zUYAP94hycJR5L+TJgdk+lA1rw2armuo3j7a7uFT7JVIqnG6R
+	 zEU54I/+yBFDbr0+dQm9xFeRZX3eqh8YRiVmXKp5ImopY7+hNt/3+9pYlY/PuLaXLZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
-	b=G1FpuyhCF/8ZkRvr0u6aGtlOWUKpZgyCbhdDNaH2Dbx0CiA7X2Fs9VdO18fg11TRvM4b
-	 cyKCNKJqgfZhtx7JirVRb4w4EY+XSMZHkRrfiACIb/n7ckwuugFwLvGN/RH7W70sPOQeS
-	 J5x+ZZ5XDjJgq1lBehpuKVzEau5r3uSneIVoqeDB/zmcIWVgi+xToDaTy7LAIn63AVmXw
-	 hhmfAwfBGsGnLqt0dHeUg4mLLDYpIY3eEs9qK5XlXkB7C8Zz6VkME3J/Awl79f68StP1F
-	 tD4Yn1Mae2crKDgyGh7Bqgo02qthpfrk9OBPLH6q4FogXzvOyustNbgF8js0DmG8R7w==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=39u/VmR1MBmEX9PcCanqabgQy+Alt172d9uCG9MtiWw=;
+	b=MHMWMsGmA7lrRtJBhHXY93zXsGXLtIEqaKdgOiZNS5455jM8AlXv8oi/226lWQiLlzqp
+	 VFCWjVkbyYKOYIHTVoiuje7e88Q5tNpI5Rj6rlJeFMQ914Jqxs50Wfi4AVekgbz4WiYdz
+	 gPVIVFs23cucY9MrDofT9rDX/mD8PhagA01kMYZM/R25S+WgbDS67KdX8oF8sxhvaOv0L
+	 xMiGvNaxqKOAcmsPqh/xml7kOVRbDmf09g7tJ6nID49+gbrFFS3x/5pi02s9Ebx0WS88A
+	 TmZW7me9MWovxVPLBZukxVG3fCiyYQHbWRys1KfklfF9sBXsC0qiYDc834UA1DecMgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtZmAFdG;
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GLexZUiz;
+	arc=none smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAF2606A33F
-	for <linux-sh@vger.kernel.org>; Thu, 10 Dec 2026 19:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDAF2606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F033606A6AA
+	for <linux-sh@vger.kernel.org>; Thu, 10 Dec 2026 19:28:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F033606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtZmAFdG
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-716d052dc23so90262eaf.1
-        for <linux-sh@vger.kernel.org>; Thu, 10 Dec 2026 11:28:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GLexZUiz
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4b190cdc9feso117467b6e.0
+        for <linux-sh@vger.kernel.org>; Thu, 10 Dec 2026 11:28:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930921; x=1797535721; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
-        b=VtZmAFdGSSmZSa9zU0Wb5O37hUO4zNNt1SkDDZeRPEn32hZnYLWVtzJ+UJGrlg7im+
-         LtpyxFVZi+QLeQyPG+2XAPQZUxLALGaIdqHrMV/wL2+Iq14awib25ixoT1nYFSlN0DKK
-         w+auv1jen7aHN6WUFAeltqLGOteWoWZnywmKW83MuQ3cwrhMy/9RhUAYLqvZ5qkrvAgM
-         daQOn5uNnypqYBd7imuN4td8Jx7vEAUQngNrBs4nt9q0zUd2huMXFvfhabBhCrSGEghv
-         jzujv/AtbTvkOFrstpZvNy/dsmbxK9w/5aoHc4dD0IHxwjtN4Rq1CGqflCK/eV+3OS4Q
-         k99A==
+        d=gmail.com; s=20260707; t=1796930922; x=1797535722; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=39u/VmR1MBmEX9PcCanqabgQy+Alt172d9uCG9MtiWw=;
+        b=GLexZUizmwbGcSAiL8DAju6G/1WhmImFL+8Le7E8ii1Gba+WpuzVFBAeyKu9eyrzOa
+         DXVoSwWHGbnvRoWJp80wrqOd6gi3Yw6GNo2OErM1rab6cwhrDZ44f5haqZ6c5GxT3AuI
+         rgOKOXWmCQFgwuyp1VVc0v5Ep5BBAgQTLV2TLfYug1zmo+hCTXvdW8r5sUOtG12xx0fa
+         p4oNgwEEE5YQ07dvW0ZKYZOCczcHxGAwhOOUzTmSZxo9+shOCapA+Oox57a2j3kmgyt5
+         CS8V2BtIR5by9wQtj0RldA6L3qbEk4TbuovWrZuHeuzTuRWJmXQ3GbP/RbltfchQ0Z+1
+         l/JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930921; x=1797535721;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
-        b=mLOVSaPQzSz1mQ0K64R94QaZ+Vr3/6bydbQ7NhDCxGUk4m6+nSLV44X7dUFXBzSG5p
-         rRp9m7HRG6VKvSvumnQI7fB1wIjRTDy7zWxM1WllgD/B2q1v8CSp5gNSJQmC7wN1vAlo
-         Qp7DuK9OYUSVE8CjFyqC/LLLbP48/ccIA5qTJFISlyOJARaySAnB6EH+h9E4/YEkGbT6
-         ndMZJunBRNRnpZZ36NlpKvMTrnyBGFKICzoW2EfkyFL532LowTAQ6ip7UYWE27sOZFYy
-         yikbWlJMhBFrFwiGUUYmxHbvF21mZmhIDmS4blvThZ9zyAdSZC1+47BumTp4pgOWbicx
-         CqCw==
-X-Forwarded-Encrypted: i=1; AL+hErGxBeZFfZAbeWm6lIZIzRRW8LDTJzJ0Pv1GMac4INFvvDDKJpK7QKdZq4H9RDD+cTYMBXT7Dymu8A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8SYgCIIoc2JGLNWGp7JOAHZluxE56lltNKwAkzL4ciZ7Y/sGGH
-	c/hr/Nh0c3UaUBx0uOYPkSHZuc1Snqe2ew1kkOXZXgoFtMd5bnUzoFfd
-X-Gm-Gg: AZFdTZe+izHujFp3TUkqjObcibIT5M3kAJgSbbwM59TVaDpvSqmxQ1uhpeIeAkEQdh7
-	4xMdekBNpepqSRsAUl+wu6mkDolOqV9R5TLIjx2Mf5IYegfVbCoadLQwRCP0PvF232iqBR/myBw
-	u7yFW6CwLU57nVnXZIQK7szUac1LIL2SMjzviJ7FbPMhC/Y1d/eMF7kWNJjyKrd29VmY66UyZhC
-	ZyjCZ4m5gWbZAx8S1+aY92vLcAC3jI1Z6bUArQl+xCkV5hl34oHUqAjc0g+JMQWQiy0IWKQPwdX
-	FE4tvKL3gQRa8VtCSxS2Q01NZ3knRjksmxD6ZP/mLlMDpcCpuwe1CObjYFeLtk6zhU0GPPtvjEZ
-	JcTUIuA2xNrbzPdG0CpPzokvLYe3wbJrONSF9U0YWxJxXsRqXGBbuqp/xr2xt6C0jYOl8eAO1lI
-	LPb0eGxBTa+eqUH0twTHZGDhtLQIhOvmUQtxpKTc87fyy09aCdGbrAymzpRMj0KhhejNHQSAwX8
-	ozmBRfcEyyH24e1bXmHe7miFHOQC6T+twzQdHq7FcycA481MAEYOZbX1yBJHDTnS5x+ZKf5K4RM
-	yhqFl6R1xhx19hjSDQofd/ifaLhUH99HtqCFaMvyhjD1rWOTiheG0GMjDXQ4HNaKJR+q/Ka0L2I
-	V3TGYWds2tHxrKla13QSJLG6EMZXniomrrU7OXHolyd+CoxO0qcjF6duY+Hy14rOqe2IBMoD7SE
-	L29wvcf3JI+Z88aTGD13/lsswA9EDOwsZd/9n0Gt+NKsrp5VvhlVW5o0Y/1a4mgir7MSryGXP1i
-	+X1
-X-Received: by 2002:a05:6820:c2ca:20b0:716:cf77:fa7d with SMTP id 006d021491bc7-71c29bf76ebmr3886325eaf.43.1796930920661;
-        Thu, 10 Dec 2026 11:28:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796930922; x=1797535722;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=39u/VmR1MBmEX9PcCanqabgQy+Alt172d9uCG9MtiWw=;
+        b=p7sr0lXgH4aMZFd6OJeGWJF36dMTChWfAxVoi4ewUjH7f5X0uZz2wF7Qe5gCvBITsx
+         Z3YmyR2nXqCKk21qQWnqMnzcJkI2Z+5lDnDX8VRtdkPz077L4JuNa1IetgLIy2M3bWgf
+         YHWUogQVRnzgNf/SuflUz/YsrNg42w43wu5mWu8XImu2Kn5jgOPjrmDf1XEZuZzeBGuP
+         aKA0OcdlokqXiA1rcndVxksAzJsnuK36nmd+8YGZMMhLUCo51ecOGAT2iXpMvhNC8MYV
+         m+euTNwuB5ZLvKItMc2wkjkFMnri42RN4y8W4sfRm3vRoxdI2CEnCQvj7PjcjhtDjHt2
+         r1GA==
+X-Forwarded-Encrypted: i=1; AL+hErFU3QybSKKLTgILMr7/xMt1LkLfAGDhnCAAkuF9NRdNtr69m7cL6yfrSEgNDqX/3wTkA9vtUAdjDA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z807jlzUbYnB5y6YpGDrdvcfJyKxJUDDc9KoA7hsudJP8HAUfAD
+	9NBkelKtxjAuf8mkYfIe45kj14OuJnyVALxprPycl7hetSeqaL9AcI0N
+X-Gm-Gg: AZFdTZf7Ys1TFhXDHDNxqDDPf2KwMwlZmjttCvwWDkgxH5GwOWoWDRFOQVjseZaGrpT
+	QpQ619rkaHlDmNkBdLvrQyZzD6lBf1PMZ/ItPkhg0yg0aUTgunyhGTlOe/YlrpLa5Reu5IypXtf
+	Ggr3VnDc6n6++3BpKbK6XyTzHM3sr/xj/3H+JMJGF6bONHFESLGcNeTIRq4A0j9jnBRshx0iA+d
+	VUczO+OSdoU9yIwwwM4qnTy9/S+R3jECuId1Z5WsLfJwUejzIlrGkDQ3uSBwiUdM4PXICF0jVjn
+	jZNLonWuOOAxZXmEM8Ae2Edxunq7VkWxYMso2/huEHdmqYsHi73LDJjPRyGf20cGAe/JWqt55t2
+	EQbc9sBRoU9m+gT1pvKYn342wTJfxHbwdxzsTX0dSMLT2lNWD+f1VJ4pyJtRtzkL/OBc73PT1XB
+	9/uoBl5IU+zRgTKnvM/acrQDh7BoQ6+pl4FZcv4EN4QUzvV9Ip6jT/fW24G/iQZyj9Gha2LZceD
+	YDet7rrJw9pfv3j6glqg7qEnbVD52bem0OhGG8kAFqGzEYa1DPe9KMirPhx7VCmAILOfbqvXUi1
+	tsnbgV3Rto164pdzUhnsmCbRuAn/00c8wzLdtdL215IF3hluxSbWm+gqvzO+H5kUUSh8Ouopakt
+	CrAsSHzTKOtmRKcIxlJGrBAdi4FclHnRQ+DjaS/vTyy4yp5VMWuWVKjV3UCsXGz8XOS5SYJXxgi
+	PBl/pxyQgxJUbH2mUb5cBCUyBS3tZmKAer85AE7VOxKL9YMdFRavFnYd2hDIusJwNB33FKo9u2I
+	UJj
+X-Received: by 2002:a05:6808:19a4:b0:503:8f9d:f11a with SMTP id 5614622812f47-57fc625ae94mr401989b6e.29.1796930922380;
+        Thu, 10 Dec 2026 11:28:42 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.38
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:28:40 -0800 (PST)
+        Thu, 10 Dec 2026 11:28:42 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH v2 0/8] serial: add atomic framed transmit with 8250 DMA
- and io_uring
-Date: Thu, 10 Dec 2026 12:28:30 -0700
-Message-Id: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
+Date: Thu, 10 Dec 2026 12:28:31 -0700
+Subject: [PATCH v2 1/8] uapi: serial: define framed transmit message ioctls
 X-Mailing-List: linux-sh@vger.kernel.org
 List-Id: <linux-sh.vger.kernel.org>
 List-Post: <mailto:linux-sh@vger.kernel.org>
@@ -97,11 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ7CIBREr9Kw9htALcSV9zBdUPi235TWADY1T
- e8u1L3JbF4y82ZlEQNhZNdqZQFnijSNGeShYrY3Y4dALjOTXNZcSwHx3XpKUGZmgEcwHh2kBWY
- BGvWplVJJYWuWBa+AD1p2+b35cV4/0aZiLI2eYprCZ3+fRentR0Jy/e8ohwNXVqnL2bUO8dZ5Q
- 8PRTp4127Z9AWc8eyrWAAAA
-X-Change-ID: 20260821-submit-serial-framed-tx-v1-8e83b22721c6
+Message-Id: <20261210-submit-serial-framed-tx-v1-v2-1-60c1edb6974d@gmail.com>
+References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
+In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>, 
@@ -131,93 +128,189 @@ Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-Some UART protocols use idle time on the wire to delimit frames. They
-need each frame to be contiguous, and the idle interval must start only
-after the last stop bit has left the transmitter. Ordinary TTY writes
-can be split across driver refills; tcdrain() does not reserve the port
-through the following delay.
+Some serial protocols treat an idle interval as an in-band frame
+delimiter. Ordinary writes cannot express an atomic sequence of frames
+with delays measured from physical transmitter completion.
 
-TIOCGSERMSGCAPS reports the port's limits. TIOCSERWRITEMSG submits an
-ordered array of opaque frames, either as an ioctl or as the cmd_op of
-IORING_OP_URING_CMD. Each frame requests a guard after physical TX empty
-and can also specify a minimum interval from its start to its boundary.
-Serial core copies all input before acquiring the writer lock, drains
-older output, and holds the port through the final boundary. Progress
-counts complete frames and their payload bytes.
+Define ioctls for submitting ordered opaque transmit frames.
+Each transfer has a post-TEMT guard and an optional minimum duration from
+frame start to its completed boundary. A capability ioctl reports the
+supported frame and message limits. SERIAL_MSG_CAP_RS485 indicates that
+the driver can preserve the framed contract with standard Linux RS-485
+mode enabled.
 
-Standard DesignWare ports opt in. The 8250 implementation can prefill a
-FIFO or submit a whole frame in one DMA descriptor. Frame data sits
-after the TTY FIFO in the same TX allocation, so echo can queue without
-changing a frame in flight. Software RS-485 direction changes bracket
-each frame when supported. The io_uring path uses unbound workers for
-blocking TTY commands. Applications using TOSTOP must use the
-synchronous ioctl so job control runs in the calling process.
-
-For Modbus RTU, for example, userspace supplies the ADU including its
-CRC as one frame and requests t3.5 as its guard. A related earlier
-discussion considered a global inter-character delay [0].
-
-[0] https://lore.kernel.org/linux-serial/200802181336.26328.rgetz@blackfin.uclinux.org/
+Use aligned 64-bit fields so native and compat tasks share one layout.
+Reserve flag and padding fields for compatible extensions.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Changes in v2:
-- Drop the explicit UAPI version fields. Use reserved fields and flags
-  for compatible extensions. Limit a message to 64 transfers and 4 KiB
-  of payload, and cap its execution deadline at two seconds.
-- Require write access on both submission paths, copy input before
-  locking, and validate the active hardware limit before taking ownership.
-- Reserve time for each frame using its FIFO or DMA timing reference
-  and the RS-485 direction delays. Count only complete boundaries.
-- Synchronize flushed ordinary DMA before releasing RS-485 direction
-  and timing the first guard. Restore ordinary TX service if the handoff
-  is interrupted. Keep ordinary and framed DMA states separate.
-- Allow unbound workers for device commands, preserve the worker class
-  across links, and restrict async serial writes to TOSTOP-clear TTYs.
-- Link to v1: https://patch.msgid.link/20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com
+ arch/alpha/include/uapi/asm/ioctls.h   |  2 ++
+ arch/mips/include/uapi/asm/ioctls.h    |  2 ++
+ arch/parisc/include/uapi/asm/ioctls.h  |  2 ++
+ arch/powerpc/include/uapi/asm/ioctls.h |  2 ++
+ arch/sh/include/uapi/asm/ioctls.h      |  2 ++
+ arch/sparc/include/uapi/asm/ioctls.h   |  2 ++
+ arch/xtensa/include/uapi/asm/ioctls.h  |  2 ++
+ include/uapi/asm-generic/ioctls.h      |  2 ++
+ include/uapi/linux/serial.h            | 42 ++++++++++++++++++++++++++++++++++
+ 9 files changed, 58 insertions(+)
 
----
-James Hilliard (8):
-      uapi: serial: define framed transmit message ioctls
-      serial: core: add atomic framed transmit execution
-      serial: 8250: implement contiguous framed transmit
-      serial: 8250_dw: enable framed transmit on standard ports
-      serial: 8250: transmit complete frames with DMA
-      tty: forward io_uring commands to drivers
-      io_uring: allow device commands to use unbound workers
-      serial: core: submit framed messages with io_uring
+diff --git a/arch/alpha/include/uapi/asm/ioctls.h b/arch/alpha/include/uapi/asm/ioctls.h
+index a09d04b49cc6..cb2a003ddff0 100644
+--- a/arch/alpha/include/uapi/asm/ioctls.h
++++ b/arch/alpha/include/uapi/asm/ioctls.h
+@@ -109,6 +109,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define TIOCSERCONFIG	0x5453
+ #define TIOCSERGWILD	0x5454
+diff --git a/arch/mips/include/uapi/asm/ioctls.h b/arch/mips/include/uapi/asm/ioctls.h
+index 16aa8a766aec..9afdc1872f86 100644
+--- a/arch/mips/include/uapi/asm/ioctls.h
++++ b/arch/mips/include/uapi/asm/ioctls.h
+@@ -95,6 +95,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ /* I hope the range from 0x5480 on is free ... */
+ #define TIOCSCTTY	0x5480		/* become controlling tty */
+diff --git a/arch/parisc/include/uapi/asm/ioctls.h b/arch/parisc/include/uapi/asm/ioctls.h
+index 74b4027a4e80..7e6ec9049266 100644
+--- a/arch/parisc/include/uapi/asm/ioctls.h
++++ b/arch/parisc/include/uapi/asm/ioctls.h
+@@ -64,6 +64,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define FIONCLEX	0x5450  /* these numbers need to be adjusted. */
+ #define FIOCLEX		0x5451
+diff --git a/arch/powerpc/include/uapi/asm/ioctls.h b/arch/powerpc/include/uapi/asm/ioctls.h
+index b5211e413829..063d65e17bf9 100644
+--- a/arch/powerpc/include/uapi/asm/ioctls.h
++++ b/arch/powerpc/include/uapi/asm/ioctls.h
+@@ -104,6 +104,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define TIOCSERCONFIG	0x5453
+ #define TIOCSERGWILD	0x5454
+diff --git a/arch/sh/include/uapi/asm/ioctls.h b/arch/sh/include/uapi/asm/ioctls.h
+index 11866d4f60e1..483d634d739a 100644
+--- a/arch/sh/include/uapi/asm/ioctls.h
++++ b/arch/sh/include/uapi/asm/ioctls.h
+@@ -97,6 +97,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define TIOCSERCONFIG	_IO('T', 83) /* 0x5453 */
+ #define TIOCSERGWILD	_IOR('T', 84,  int) /* 0x5454 */
+diff --git a/arch/sparc/include/uapi/asm/ioctls.h b/arch/sparc/include/uapi/asm/ioctls.h
+index a8bbdf9877a4..ff84d0091f23 100644
+--- a/arch/sparc/include/uapi/asm/ioctls.h
++++ b/arch/sparc/include/uapi/asm/ioctls.h
+@@ -29,6 +29,8 @@
+ #define TIOCSRS485	_IOWR('T', 0x42, struct serial_rs485)
+ #define TIOCGISO7816	_IOR('T', 0x43, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x44, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x45, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x46, struct serial_ioc_message)
+ 
+ /* Note that all the ioctls that are not available in Linux have a
+  * double underscore on the front to: a) avoid some programs to
+diff --git a/arch/xtensa/include/uapi/asm/ioctls.h b/arch/xtensa/include/uapi/asm/ioctls.h
+index 6d4a87296c95..f491ba1907eb 100644
+--- a/arch/xtensa/include/uapi/asm/ioctls.h
++++ b/arch/xtensa/include/uapi/asm/ioctls.h
+@@ -109,6 +109,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define TIOCSERCONFIG	_IO('T', 83)
+ #define TIOCSERGWILD	_IOR('T', 84,  int)
+diff --git a/include/uapi/asm-generic/ioctls.h b/include/uapi/asm-generic/ioctls.h
+index cdc9f4ca8c27..0e665b5f7ff8 100644
+--- a/include/uapi/asm-generic/ioctls.h
++++ b/include/uapi/asm-generic/ioctls.h
+@@ -81,6 +81,8 @@
+ #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
+ #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
+ #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
++#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
++#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 
+ #define FIONCLEX	0x5450
+ #define FIOCLEX		0x5451
+diff --git a/include/uapi/linux/serial.h b/include/uapi/linux/serial.h
+index e6f61538fc28..309a91ea73c7 100644
+--- a/include/uapi/linux/serial.h
++++ b/include/uapi/linux/serial.h
+@@ -187,4 +187,46 @@ struct serial_iso7816 {
+ 	__u32	reserved[5];
+ };
+ 
++/*
++ * Serial framed transmit message interface.
++ *
++ * A transfer describes one complete, opaque frame.  Drivers advertising this
++ * interface guarantee that the frame can be queued to hardware without an
++ * additional idle gap between its characters.  Timing values are in
++ * nanoseconds.
++ */
++/* serial_ioc_message_caps.flags */
++#define SERIAL_MSG_CAP_RS485	_BITUL(0)
++
++struct serial_ioc_transfer {
++	__aligned_u64	tx_buf;
++	__u32		len;
++	__u32		flags;
++	__aligned_u64	guard_ns;
++	__aligned_u64	min_interval_ns;
++	__aligned_u64	reserved[2];
++};
++
++struct serial_ioc_message {
++	__aligned_u64	flags;
++	__aligned_u64	transfers;
++	__u32		transfer_count;
++	__u32		completed_transfers;
++	__aligned_u64	completed_bytes;
++	__aligned_u64	initial_guard_ns;
++	__aligned_u64	timeout_ns;
++	__aligned_u64	reserved[4];
++};
++
++struct serial_ioc_message_caps {
++	__aligned_u64	flags;
++	__u32		max_transfers;
++	__u32		max_frame_bytes;
++	__aligned_u64	max_message_bytes;
++	__aligned_u64	max_guard_ns;
++	__aligned_u64	max_interval_ns;
++	__aligned_u64	max_timeout_ns;
++	__aligned_u64	reserved[3];
++};
++
+ #endif /* _UAPI_LINUX_SERIAL_H */
 
- arch/alpha/include/uapi/asm/ioctls.h   |   2 +
- arch/mips/include/uapi/asm/ioctls.h    |   2 +
- arch/parisc/include/uapi/asm/ioctls.h  |   2 +
- arch/powerpc/include/uapi/asm/ioctls.h |   2 +
- arch/sh/include/uapi/asm/ioctls.h      |   2 +
- arch/sparc/include/uapi/asm/ioctls.h   |   2 +
- arch/xtensa/include/uapi/asm/ioctls.h  |   2 +
- drivers/tty/serial/8250/8250.h         |  20 +-
- drivers/tty/serial/8250/8250_core.c    |  29 +-
- drivers/tty/serial/8250/8250_dma.c     | 126 +++++-
- drivers/tty/serial/8250/8250_dw.c      |   7 +-
- drivers/tty/serial/8250/8250_port.c    | 178 ++++++++-
- drivers/tty/serial/serial_core.c       | 708 +++++++++++++++++++++++++++++++--
- drivers/tty/tty.h                      |   3 -
- drivers/tty/tty_io.c                   |  45 +++
- include/linux/fs.h                     |   2 +
- include/linux/serial_core.h            |  75 ++++
- include/linux/tty.h                    |   3 +
- include/linux/tty_driver.h             |  15 +
- include/uapi/asm-generic/ioctls.h      |   2 +
- include/uapi/linux/serial.h            |  49 +++
- io_uring/io-wq.c                       |  15 +-
- io_uring/io_uring.c                    |  58 ++-
- io_uring/io_uring.h                    |   3 +-
- 24 files changed, 1287 insertions(+), 65 deletions(-)
----
-base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-change-id: 20260821-submit-serial-framed-tx-v1-8e83b22721c6
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
