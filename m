@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200901;
-	b=l3UuqBnyfR6m/qTVDWSgPbQIQ1KexVYpS/Cip+VJV8xFWYdpCGpNdtpt6uNr73bBALs5
-	 9wDmQ3SdgBnBngzRpats/qnYY5toH76cQbjVETbu25mC1wGeGAUki8cYFbvgVFiDRO+HX
-	 jjFnjIOp3ChCTxKVc3CfoQG2R+r65t9HBG6CX4iRTdDWWWh5ep3tSBuZdr10COkGVIKWL
-	 iKuqEIiR0YG+7cYMzH8SL5JgtAOg68quHcKJPnH/wDr8uqQzy6ZkQe1Xzhd5uVpcLwhXm
-	 XvnxrYblMRaDx59Nd1Wga3i/Ew+vXYlmlfE6VdYEEJt+uEsfyz2c0AqTjaT9OZ60tGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200901;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-	b=XB21waV3KM77a+YYbszw3wxnA/HR9y7AbPldOuzlr36Q4LDjMNFRbvOjkHFU2kG+csQS
-	 jFYnnAtjfaXfCm1tt6hWcks7wo/4fS+zVcaWEiNiuYYMeXq5pcyClFHecXqLgVGYjsl9c
-	 ZfCcPX/BT9xDLIQ6n4l1hkPWbd4PbVw7oOBScOAjZk0t2BeuabaYQzGde8JrtMt+FgRAu
-	 H/UT8QlSPLN9cB+I9lmkfP/7JYyVxBHnKN4lQa1mTzLN33Gfg/OcXQ8gl6Mq2/0Pi6w++
-	 zeb6Oi657HMgIIPIGyNyrAyygT6fl5HFWTc3ebGrshyjXxkOIE2LougxM/+oT5Yzzbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="EBOfQc/1";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797204306;
+	b=zMewooYY5DGc8esDA0jYKhSXWpNzsoOXEpyB39Dbdxlxr5Iwy+AXLuwn7hJYeOkP7Okd
+	 Xv46740d6EkawOtUNW8WpFuJ6rXfD/C6gLE2muTL+Q/D6sepfBCxBJy+DJjcT0RXdwZBL
+	 iQ2ZqmL9qRaY//dwwYiy1gm4veWHNCATMA5FZ8jEQvbgT/ni4bhjrpIeYuTbDy4rhC/Ko
+	 xxQlzFwIo+r3WJGiyfygEKfjwJzE6HkqPuWJIuyT7TATlx5vmMFGMl6czxegSozkZSF14
+	 6LznvIAd6hQG9MNe2SJNj60LV76W9iFoytQaZlEeknNDsb3YRbePpEWKBEpJQwi/0HA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797204306;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2QSWjkcA/0Je3l0vFWGHs346FwYNioVByeNTDcyhF+Y=;
+	b=eYGuDcySZ/I9va2cQpYDfYcMNM5Y0epegeBBa3GYs4BsqXdMv/iDrYhVe6M9sd2XuATn
+	 utAjRlJRlk0sa8dju4KOzhXHgx1gjm5xjXjkild+++/OS9+5KxUbDNtqOK3Hmj4N5pSLW
+	 EO/ig7i1l4ra60tBCXczFkJyu3kgRHgN8Fd9aCHOojbpMbgbwNGRuX4XYaTH+Ux23FFC4
+	 7hh6W6slOlqVnN3DKhwm95xNh4dsviQJkZqMDzqKUiubpcQrqaRJuhXObiRaSwoqSK5vb
+	 KTRb2ILZtfOO7YKtm7Hl7gKOz07K9WHMWMQ/lFAf9pwNAlKh5xgZfJ//Z1Zy4TKvVoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQMYIEw7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20073606A31D;
+	Sun, 13 Dec 2026 23:25:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQMYIEw7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797204305;
+	b=EVCFuQAOVIIPWCrvZinuthyYwtRCft7HOAz5CJCs780iUzIuVMvf3IV2syFvedq05bes
+	 Qx1vDa4tBPRNNtiZMw8cWbhr86w37g0PB8EUH3GrRCpaBZyOCXiZm1AY6iv2gHDJG9yOR
+	 +2K0L5d90bfDahGfT33bMotOvGNYSBmdmHZRVsWVNvm9cmgy1kctsewjnH0QpNLcY10wa
+	 85ZU7VAmIT14R7v/Of6sHg11Fu4vuP9ZCZ2WHv2dLwHXFC+MApnsRHDyMZjgIGIFeXTRF
+	 noFNQY5YQr0wAjQcwQUYhXSWUu3RmmGOxDw5UcBQ1lZhFwhvXJUrPR42hTvwHXxEpNw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797204305;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2QSWjkcA/0Je3l0vFWGHs346FwYNioVByeNTDcyhF+Y=;
+	b=lrySyngluQ/Twj7kDNabKkvI3zJaMroVx0DJXy1va/G0GijKMxMJ354fWAtBQqTEij3J
+	 aTlJH9XrXnKCzLqgAlT5EaKfc8wxlH7RFcukJm0lJ7XJFQjR15qlrc2ALX712AvpkORoG
+	 0gUOn2tuE3jG+E+15z3lmwSSvSHyGiLSDdHSPtu7amXM63NYcdv/PzmxumFdUmmOFEgyn
+	 Eu0v39cA6KbQq0iK391oHZ98JKv1tHwmFDDeVKSXGj7W7fmYP0JJY2EIth85PYXlkj42o
+	 HkvPlf2g1awUJa7ntUk/oFSgAThLEaj6TXb1Nk1SCdeV0NO9TyUk6rGXEeKISuhfM6A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A53606A31D
-	for <linux-sh@vger.kernel.org>; Sun, 13 Dec 2026 22:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A53606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AyailCx8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EBOfQc/1
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDFIivw2188432
-	for <linux-sh@vger.kernel.org>; Sun, 13 Dec 2026 22:28:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=; b=AyailCx8kpsvlMlb
-	TkAIFO50emn2JETPKzhvEqngFllWua8SvK82fkgVI8j+GrYNg0Toc5fHFuugEH6V
-	WbvFo44bcqA2/fNKC0SNBalWZxJL8LN4pj5Sr4Owf4oCoqNa8E5r5jh2mBzhIvKB
-	w7vhfZSFCLBb7j+DedeFT0yNn+4WmSDMTBix4XgLvLvo9KpR0xt3KY/kKNupF/C4
-	MMfXMR3ZpHbPCqevu5cgH0lI9XBBECcZBECEciyLO2URUZUabpqzwZOKykI71okm
-	dyK3OyDa5np95nDtjIRvZ2BACebukCg7KBgIr5h/MDv6C+1eM9PVtS1lHf7RIkRU
-	PuKyAA==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjq3mnh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sh@vger.kernel.org>; Sun, 13 Dec 2026 22:28:19 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e6eed6e76so84332321cf.1
-        for <linux-sh@vger.kernel.org>; Sun, 13 Dec 2026 14:28:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797200899; x=1797805699; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-        b=EBOfQc/1q6w4XwZMBYRb8j70NiQXHGIZUBUWPIxQD717M+P0rk24CGOHo2QSL6vMov
-         H/VS7rlqqbihxiMZ41Ou/Va3xrbfp4G9Ka/FmLDRuSF4WWv4x4yKd2NQ7MzAF3QZCbEP
-         5JKGGUCdrgpsMqKT3C4svweagscf5sT3wzZvwJhi32N1Fkb398inEfyD1rav8drDZSaD
-         psS2dizwzpBFH8YgxkwXDVbZX7X8WX0mloJvX8uhBPA+Orgnr5KXrWjSarIfTrM+3oyO
-         Lmjsq5eoJv1eX2qZehZZin1ZuQd54kRVMYGKFB6PqGGajhKC6cVlOlNYk/jImLHlQMDm
-         4Udg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797200899; x=1797805699;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K/TDxeBX1KRM32G/N8L80b7MAa+WLXtMFGcj6Xnw+0I=;
-        b=I1ZtKJavQXU/j8Pz8KiXYliDf331tEZ53K9I26KHfKd3krSLXmevojS6joCPmhph7a
-         e8hNDQJB/x/oP1CoQPm1sBv3Vqbn7CLWRJrM8Y4cKHaxPdsLzQXcj+Q8JjrlXwt3gxxI
-         XDq3tOVsJq8vfJquoUFFyvf6qv4HfutU1Hebwz9N3o8Y4NFfTY8d3QcbLuoxYg5sEcJg
-         26qBj+TPKVw/OnBTw41CMbMrgrlWek6cOoMSMRb9j4v80gbfwVGsvANi+Ckb7+TE62Om
-         7hmaXdsjju+BfC6Obu+LPcAfdhgWl+VsqoSH9hNYFkXXAGLPvK/gCOvIxgurFFxz8rPy
-         VqHQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/nJb30cL+BnqV/9XWXa9uw6JhCtQmet0naReT6TzFehPlXhrw85kpBKub2lSiasgsnI0GlpNsrw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uLA950DdCrbEvb+gXhf3SfwCzZC2a2XKW/QmFlvAcvtmtEjZj
-	/QNks/L8zNfmCZltAwKX8dwGrTztQ/IW0zvrKnEbicgIqE+xGJNpTJTxv7h7dYBrjWZTgdN1EbZ
-	BI6a7pCpCQWGUlS34KHtdvO3m5x3So83OEd5smjpnZvJlqUQgO+hQ8eqjrBcZhg==
-X-Gm-Gg: AZFdTZcdQyN7sTA0vjPN2k2UexGjD349P1KZ547U1ygI0rsFZo7kMkyBJA+k4bTAq0n
-	cnTG1tT1E74Ny9C44mXv2hTeTo/gxk5AXxz6d/MbVUvGn20CErfIXDEQgNiyLcALCBU3/VU+I9n
-	/A4HyibXJ1ZcLUhIWPDo1HYTnMuy0nVFH2EJ9BIExsBmLRZtcPcuOFtqF8u/FNHQI2T5RbhZLvC
-	xEE4IQwMoXeyy15jO3RqEUnIpZIkqtULh9BnNHFtyj7HIHp0JlV2PekoS/GMv64mk9rlJyUgZ9G
-	qm/O+cS/nyfQcHod/vW5ECpPe0o7yvAOzP5XQYw1LORl9y5hO94Hq3X+/vOhr9+r48BkL6LdX+A
-	rRL527JmCyGtho2V5HlRRSR4b0CTiouv3Vx+MhB65sToEVF86K3YEa6lZ3Bb/3QFyd7kGC4AHQL
-	ggZ7VZc1d7zS7ZlRgXXA==
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7251061cf.74.1797200898737;
-        Sun, 13 Dec 2026 14:28:18 -0800 (PST)
-X-Received: by 2002:a05:622a:1646:b0:560:247e:af62 with SMTP id d75a77b69052e-560247eb3fbmr7250241cf.74.1797200897977;
-        Sun, 13 Dec 2026 14:28:17 -0800 (PST)
-Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261266sm6341703f8f.46.2026.12.13.14.28.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 14:28:16 -0800 (PST)
-Message-ID: <94e10187-70b9-4aad-8732-80e3e6458a61@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 23:28:13 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D5BC1F00936;
+	Sun, 13 Dec 2026 23:25:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797204305;
+	bh=2QSWjkcA/0Je3l0vFWGHs346FwYNioVByeNTDcyhF+Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HQMYIEw7w9+I3G2BpXrrh8pBKlaJxqNBOLhfFMW+thPlqYW0zODoI8o3gOrnxtaje
+	 iVRS0qBZPVEZn/SaiO3iGfNh4JFMnasQPqUxh2vLEj3vCDDdpIrBVP2KD/6XgZ9rKn
+	 nLGNOPLC/8IOiyhLmu2w57SoD1D9Q6G4qYY2iXGkiDfHlxSnjjHz6Qmi0S/GEvrjiO
+	 Oa7fawDmcjza1vizTB/rZCLC5+/0WyUFHAa0MYBIIJLURa0TnhJmTCKbmQBl3e+vfH
+	 A/d6X3ZlBunH+/DvQQfQf8/6pnaf8lt8Tr08b3Kg1BlsydlgOSG7ry+PId/mRjPiaB
+	 5nZQxL3BPLZCg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 828EA53770;
+	Sun, 13 Dec 2026 23:25:04 +0000 (UTC)
+From: Colton Pawielski via B4 Relay <devnull+colton.pawielski.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 23:25:05 +0000
+Subject: [PATCH] io_uring/memmap: give ring mappings the kernel's cache
+ colour
 X-Mailing-List: linux-sh@vger.kernel.org
 List-Id: <linux-sh.vger.kernel.org>
 List-Post: <mailto:linux-sh@vger.kernel.org>
@@ -114,119 +83,150 @@ List-Unsubscribe: <mailto:linux-sh+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-sh+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/8] serial: core: add atomic framed transmit execution
-Content-Language: en-US
-To: James Hilliard <james.hilliard1@gmail.com>, Arnd Bergmann
- <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jiri Slaby <jirislaby@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Richard Henderson <richard.henderson@linaro.org>,
-        Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-        Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        Helge Deller <deller@gmx.de>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Yoshinori Sato <ysato@users.sourceforge.jp>,
-        Rich Felker <dalias@libc.org>,
-        John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-        "David S. Miller" <davem@davemloft.net>,
-        Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>,
-        Max Filippov <jcmvbkbc@gmail.com>,
-        Alexander Viro <viro@zeniv.linux.org.uk>,
-        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
-        linux-arch@vger.kernel.org, linux-serial@vger.kernel.org,
-        linux-api@vger.kernel.org, io-uring@vger.kernel.org,
-        linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org,
-        linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-        linux-sh@vger.kernel.org, sparclinux@vger.kernel.org,
-        linux-fsdevel@vger.kernel.org
-References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
- <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-2-60c1edb6974d@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-upstream-io_uring-mmap-colour-v1-1-6411733081b5@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAFApH2sC/x3MSwqEMAwA0KtI1gbaCg7MVUSk1ugE7IfUiiDe3
+ TLLt3k3ZBKmDN/mBqGTM8dQodsG3M+GjZCXajDK9NroDkvKh5D1yHEqwmFD721CF/dYBJe10/O
+ HVD8rB/VIQitf/38Yn+cFmXeBzG8AAAA=
+X-Change-ID: 20261213-upstream-io_uring-mmap-colour-df31b7e06b0c
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org, Helge Deller <deller@gmx.de>, 
+ linux-sh@vger.kernel.org, stable@vger.kernel.org, 
+ Colton Pawielski <colton.pawielski@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797204304; l=5069;
+ i=colton.pawielski@gmail.com; s=20261021; h=from:subject:message-id;
+ bh=IHv5PqAAczHtDz4wUhd0w3jwjWbhspuPRvoFz/mqaBg=;
+ b=i/sn30igqzkO1PI03Plr5iJOIHT1y5DvKGkwLhkQ+VC8JuKJsf2lygssigVePaKIrT4v6kCzE
+ uoTscZO3fOHBhnw2Y50cqfPtkBJvk/YSSzlMffV3jFlizGDMcsq4Irl
+X-Developer-Key: i=colton.pawielski@gmail.com; a=ed25519;
+ pk=QFoKkkRiV70QY509+evUr/DtmgPqjU3fLV0TaScMuE4=
+X-Endpoint-Received: by B4 Relay for colton.pawielski@gmail.com/20261021
+ with auth_id=1266
+X-Original-From: Colton Pawielski <colton.pawielski@gmail.com>
+Reply-To: colton.pawielski@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfX9aAJRHPYC0zl
- p7wvgv333IIOzGs3IPdsnG/zjBUxTrrvzpQ9Bg04JMMtcAGmPvEEEdX6Opptx2OTj+Br1KE/yrk
- aLJA4e/poigH3zFsP7ZMYj+DNVOHYyTL7jBNrwffr9TV3g6zWri2KP6iQeAcKgY3QEJIHLxkEx0
- 4yIUUZdsn+i1KoW84EvCwsHm3J86nbjaW0po33+ZexQLsadIqUf7riyDUABZso61F6IAEcBQdam
- E5KSPerqXYlbB/9eaFxZR2NNCcWkRTj4z8BklQZFPfyxHImgpxUlvlBf2qQMQmkCoGhESZsMpw4
- z3RDTh/1QFXavPsFX4OuP3dtS+7m5UG2cN4hCEXyQu7lgpg9WktQPJyG5DircwcbGOogWDSV/nv
- +Y0QK7HDAoyzY6Hb67mFvfIfw37AwSv9HfkqIq6JIaRQ402qJr1n3QmhqmR4avsLysXNywNQ8D/
- 5qA40cJoIICRCvigYIQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4OCBTYWx0ZWRfXycB0Sw+bExb6
- 0ne3tLJmQb/lSVVLwUrad2LmTFT5VgMBKFqdo+PmSG1egPYTwI3F4HZF746Kt2DhQVSh6JZfDaY
- ZK2VLreS2EHif04Izk1z9qKqyI8CwPE=
-X-Authority-Analysis: v=2.4 cv=MMz1C8Zl c=1 sm=1 tr=0 ts=6b1f1c03 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=pGLkceISAAAA:8 a=j-Tuh90M1zDYSXcz0NgA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-ORIG-GUID: xUScJlXpXbXNQAl2HW3oNR_7CLiMB_6x
-X-Proofpoint-GUID: xUScJlXpXbXNQAl2HW3oNR_7CLiMB_6x
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1011
- suspectscore=0 spamscore=0 malwarescore=0 adultscore=0 impostorscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612130088
 
-Hi James,
+From: Colton Pawielski <colton.pawielski@gmail.com>
 
-On 10/12/26 20:28, James Hilliard wrote:
-> Ordinary TTY writes do not reserve a UART through physical transmitter
-> completion. They cannot express a group of indivisible frames separated
-> by wire-idle intervals.
-> 
-> Require a writable file for transmission. Copy and validate the bounded
-> descriptor array and payload before taking the TTY writer lock so a
-> user fault cannot hold off ordinary writers. Serialize the hardware
-> operation with ordinary writes, termios changes and port removal.
-> 
-> Drain earlier output, reserve TX and let the driver release the line
-> before the first guard. Reserve time using the driver's start reference:
-> when the first byte cannot be timestamped, the minimum interval begins
-> at transmitter-empty. Count a frame only after the transmitter is empty
-> and the requested guard has elapsed. Defer priority characters until
-> the message ends. If the hardware cannot reach a safe boundary, report
-> I/O failure and retain TX ownership until shutdown rather than appending
-> ordinary output to an incomplete frame.
-> 
-> Provide driver hooks to commit a complete frame and to bracket RS-485
-> direction changes. Export the TTY write serialization helpers for
-> modular serial core.
-> 
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
->   drivers/tty/serial/serial_core.c | 629 ++++++++++++++++++++++++++++++++++++++-
+io_uring_get_unmapped_area() gives the architecture a NULL file and
+MAP_SHARED so that, on CPUs with aliasing data caches, the user
+mapping of the rings gets the same cache colour as the kernel's
+mapping of the same pages. The colour comes from pgoff, but pgoff is
+only set to the kernel address on parisc (SHM_COLOUR). Everywhere else
+it is 0, so architectures that colour shared mappings by pgoff (sh,
+mips, sparc64, arm with a VIPT aliasing cache, ...) always place the
+mapping at colour 0, whatever the colour of the kernel address. This
+affects every region mapped through this path: the SQ/CQ rings, the
+SQ entries, provided buffer rings and zcrx regions.
 
-Too big to be reviewed (at least by a regular human).
+On an SH7751R (32 KiB 2-way D-cache, 16 KiB per way, 4 KiB pages),
+whenever the colours differ, the kernel and the application use
+different cache lines for the same memory: io_uring_enter() does not
+see the SQ tail the application wrote and submits nothing, and the
+application does not see the CQEs.
 
-Splitting suggestion (also helping bisectablity):
+Pass the kernel address as pgoff on every architecture, as the comment
+above it already describes. Nothing changes on parisc, which already
+got this pgoff. Architectures that do not colour shared anonymous
+mappings ignore pgoff when there is no file.
 
-- export the tty writer lock helpers
-- serial tX reservation (most important change)
-- framed TX caps reported
-- framed msg validation
-- transmit framed msg
-- RS-485 support for framed TX
+Tested on an SH7751R (I-O DATA LANDISK). Before, NOPs on rings of 4
+and 64 entries did not complete in most runs, while rings of 256
+entries and more happened to work, presumably because their memory
+comes from higher-order allocations, which are 16 KiB aligned and so
+have colour 0. With this patch, rings of 4 to 4096 entries complete
+batches of NOPs and an IORING_OP_READ with the expected user_data and
+results.
 
->   drivers/tty/tty.h                |   3 -
->   drivers/tty/tty_io.c             |   8 +
->   include/linux/serial_core.h      |  68 +++++
->   include/linux/tty.h              |   3 +
->   5 files changed, 694 insertions(+), 17 deletions(-)
+Fixes: 32832a407a71 ("io_uring: Fix io_uring mmap() by using architecture-provided get_unmapped_area()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
+---
+Reproducer: before this patch it failed in 3 of 5 runs on the SH7751R
+(it passes when the kernel's ring page happens to have colour 0);
+after it, every run gives "io_uring_enter() = 1, CQ tail 1, user_data 42".
+
+  /* Submit one IORING_OP_NOP and check that it completes. */
+  #include <linux/io_uring.h>
+  #include <stdio.h>
+  #include <string.h>
+  #include <sys/mman.h>
+  #include <sys/syscall.h>
+  #include <unistd.h>
+
+  int main(void)
+  {
+  	struct io_uring_params p;
+  	struct io_uring_sqe *sqe;
+  	struct io_uring_cqe *cqe;
+  	char *sq, *cq;
+  	int fd, ret;
+
+  	memset(&p, 0, sizeof(p));
+  	fd = syscall(__NR_io_uring_setup, 4, &p);
+  	if (fd < 0)
+  		return perror("io_uring_setup"), 1;
+  	sq = mmap(NULL, p.sq_off.array + p.sq_entries * 4, PROT_READ | PROT_WRITE,
+  		  MAP_SHARED, fd, IORING_OFF_SQ_RING);
+  	cq = mmap(NULL, p.cq_off.cqes + p.cq_entries * sizeof(*cqe),
+  		  PROT_READ | PROT_WRITE, MAP_SHARED, fd, IORING_OFF_CQ_RING);
+  	sqe = mmap(NULL, p.sq_entries * sizeof(*sqe), PROT_READ | PROT_WRITE,
+  		   MAP_SHARED, fd, IORING_OFF_SQES);
+  	if (sq == MAP_FAILED || cq == MAP_FAILED || sqe == MAP_FAILED)
+  		return perror("mmap"), 1;
+
+  	memset(sqe, 0, sizeof(*sqe));
+  	sqe->opcode = IORING_OP_NOP;
+  	sqe->user_data = 42;
+  	((unsigned int *)(sq + p.sq_off.array))[0] = 0;
+  	__atomic_store_n((unsigned int *)(sq + p.sq_off.tail), 1, __ATOMIC_RELEASE);
+
+  	ret = syscall(__NR_io_uring_enter, fd, 1, 1, IORING_ENTER_GETEVENTS, NULL, 0);
+  	cqe = (struct io_uring_cqe *)(cq + p.cq_off.cqes);
+  	printf("io_uring_enter() = %d, CQ tail %u, user_data %llu\n", ret,
+  	       __atomic_load_n((unsigned int *)(cq + p.cq_off.tail), __ATOMIC_ACQUIRE),
+  	       (unsigned long long)cqe->user_data);
+  	return ret != 1 || cqe->user_data != 42;
+  }
+
+IORING_SETUP_NO_MMAP rings are still incoherent on aliasing caches:
+the kernel vmap()s the user pages at an unrelated colour, and on the
+SH7751R the rings only work when the user memory starts at a 16 KiB
+boundary. This patch does not change that; one option would be to
+refuse NO_MMAP (and user-provided buffer rings) when
+cpu_dcache_is_aliasing() is true. I can send that if it is wanted.
+
+The bug was reproduced and the fix written with the help of an AI
+coding assistant (Claude). I have reviewed the change and run the
+tests above on the hardware.
+---
+ io_uring/memmap.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/io_uring/memmap.c b/io_uring/memmap.c
+index 8d88fc7221afa98af4379240b637ed16719ba660..630eb60acf1fff6783f000b403c90d702ce4d598 100644
+--- a/io_uring/memmap.c
++++ b/io_uring/memmap.c
+@@ -385,10 +385,9 @@ unsigned long io_uring_get_unmapped_area(struct file *filp, unsigned long addr,
+ 	 */
+ 	filp = NULL;
+ 	flags |= MAP_SHARED;
+-	pgoff = 0;	/* has been translated to ptr above */
++	pgoff = (uintptr_t)ptr >> PAGE_SHIFT;
+ #ifdef SHM_COLOUR
+ 	addr = (uintptr_t) ptr;
+-	pgoff = addr >> PAGE_SHIFT;
+ #else
+ 	addr = 0UL;
+ #endif
+
+---
+base-commit: e1a93c1918306748a44cba93fdb3acc0cbfc2c68
+change-id: 20261213-upstream-io_uring-mmap-colour-df31b7e06b0c
+
+Best regards,
+-- 
+Colton Pawielski <colton.pawielski@gmail.com>
+
 
