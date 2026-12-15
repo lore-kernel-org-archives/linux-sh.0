@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797377457;
-	b=YJ2ndHx2VTMNgadicREsKzhK+O1bPhkiV8LVk1Vm0Q3tRXJF5mpXHZ+W5yHQrK6aW6vb
-	 rsdrUof0JMu62MIbNw6yxLYfsEU0Mnr/nxv7V/uHulCUek136IY/hQ5LJDxtsTum8fa7h
-	 R69x3cG3BeaDE4kTy5WByeOv0ZSYIL8DNyTHkot6eRIIkiIa4bvf2CMUiNUMQxMQh6kAA
-	 3+a39LV0oKd6J/kvzdtYoj7zZZAb0Ejhi7qxKcKGthOUEZqllGh02GV1FNtjN0kdfYUOO
-	 kv3SrhTKErlemT/mkxbxlHKlMsLLjk8sindYgVyO6fCL6QUddnmcd6E6uI+5gytjNlw==
+	b=LveAnz15uAXYGn9OVF643WSq+GqVY35QQZk90QNtMxOy6kDO08FPlJy8F3thfZ6D7qxc
+	 3bGotlDnYav8HpVB2agaSXM7zX4NYcImIakMxQeMJYqdk1K34bgowdq5tf7rqKEaBxFlt
+	 Ief8pn3JfDU0JiYveZKNuALHi7nQQzYCwaNp6BGl31t8amvJ5sd7vS85Z2WL40SLJknUd
+	 aN9BfOdSsVbC/a0i9t0whh1iB0gQUYlu5NTEgHZiz0MlWrEzgLERAsYml2hiHuEjT2xPQ
+	 JtTJai84LGlu107b8UpotEscnSORIzwGboxiiJuBPouSHu6S9B0VpwAsfcECQ0A0+lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797377457;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KrG9fXhewPAnsIi0aMnzWVmNSKcGbgADYYwxJ5nMudE=;
-	b=zo137qrzHOi3p+U2xQ5dTv1jgjbL1/K5JzMoKDCWhvnUrd7quCrPWH+Bd9Oi5U1Ga5nD
-	 y9GTeVqtzpA4j6ATeBu0k8mEhQPLQu3awrpJWytpvCNgxx28Zv6BbpRnrx3TqK/6/3J6b
-	 FS2wAhAajeFA8BpMFODjsDnUTyCn72snBU8MQynSxr3Cx6QzXjIjeEwyDUHqzzT/aWqAz
-	 EyMKAoKkJe4TucJb4RsgfdF/jeW34smLRO3Z8FHjdri3nVg/PJo+LeHNbAXGtoNvTBlH0
-	 JXT3b7Ky0XAUGHP/Qt9LM6VwYiH4hYar2FoJdh2JuZ20yvJJzLFQq+SCadddTCpqWRw==
+	bh=SbjkqiOWbnuXg/XOj2NnkK0+6jW5VuiTgULCtqBt2OE=;
+	b=aAfoxs06ugJzmD2EFPmTL9tsTRqIrT6PE1yT9fhqh2JPxH9YIKONHDFBrN+WG1hRFIx3
+	 Q6isBAn7ggHH54/T7aduOEUuiy4Hz8THt0hvia/3myiKHN31l2ptpAAbJ567brLeXbHHU
+	 ZLKClUe97vWMezauEFM/6taxmZPvliSj1e253WsuWhHy5LNcfaCqcNSF7l6CBY0SkwCoC
+	 bjfrYe5dS5GpOreD2xfkdEOqSELIWW7f52oUz264NuxfbugBtxsiHvbHRjYzdX7EqLCaT
+	 Tvj++QvHmFA8gDs8ZmqrN6uAP63mlDfv7qZhKTbbfE31kwWLsGuzAzDdlPytfjTrQIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWqI0qk6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjK0BOMF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720FB606A324;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFCF606A327;
 	Tue, 15 Dec 2026 23:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWqI0qk6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjK0BOMF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797377457;
-	b=GxgjsL0P/yII8Y6g4CNqAvEy4EOg3Osw17bvH//e4o1RFle+sbIAq6mW1NDeZLINf/Xf
-	 vHC76p8/GupCUBVTkjqUjdt4oJDpcJ1fQ37PxwN1x53+Xi2p8bOMrFLxbOtafcW6ReQ0d
-	 tCrWZzwEsjv3ZiCasp5mJxNQDkpmk0tcieEydPcvlxJfkHfLi6aDLI3vyMELgIFJ0+BAa
-	 HBidjmHV4eyzh+LFVOnjSDL7D3P5nl/Pwm4LmHeEeRtnIMTK5wKbdgO/iv/q1YWkOml39
-	 KcLXRFg525+gK5r8pxK10nlZtap03NDw/uIyK77yJZV1jieZhIvJo6ZJ6T4VBUah1DQ==
+	b=febsPSyyJSfKHw/WOxFQ2ZbMIBBECuX8c5zrqcin39avJ3BWbamsioa6vIo5x4UE5Rdz
+	 Cglb+7lhZIaeKsissqta9cPXrZLwGtiazWe/YC7YetC6fDwtafJyutQINIiVMENjpgM5h
+	 JTLRw7O3/d6aLPqGiJktCtvVowRmKMIPfjwx75rDJZCpRKjzlH48CBKiqpEtI0VEB1k+d
+	 /nn/s/0otlt2L6n8BsPTGgU/1Z/TuT2doqxKf2QfyyfZCgiiK7Q5negqzBBMJRNFJVsIO
+	 +xJqftfIdVcucThQUjAlSM7jsvgA6g2Xa/gG8O43O1G9VQcRdo5i2nKAEb2XtNlDGsQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797377457;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KrG9fXhewPAnsIi0aMnzWVmNSKcGbgADYYwxJ5nMudE=;
-	b=CXLsE61oz3JtPYPY71U1vQ+bJl6vBlBgI30oiqnpVaf7vUicNySbROTCjkmX+rkw0Ei5
-	 tEbxytciFrZphnkM7smHAQotPkjNkDjBnS+bkSekqOvOXMtrAujvyM2RXxDlhZox1Y1Ts
-	 MJMlh9+Qm9HIIjLwO65Eazlk0GzS5eZ6QtbKX98kOeBoSeRKml2yG+VQvfzz6MfvOTEWN
-	 tfq8Q7RRrY0PqPquZtHzXkd1FvXxnNrMkFb8M4fV+HyX2NZGujx7eEXQ2CQ3CcvQk/gpv
-	 +vp3g6in/qha0mXSTJCcY8A0L12TjAa1QjJBDs0wiva3CauFpLcSjSPy8z7MEH9DaCw==
+	bh=SbjkqiOWbnuXg/XOj2NnkK0+6jW5VuiTgULCtqBt2OE=;
+	b=L4QE48PkVYuIRaz3c4ZSr82Q5hEndMRTpm1EP3hJbOp2gyiMkOE0WGRm7fz0hkLG7qLz
+	 fQMxQEn2fqbD7mClaBCZQ88NpMb4F/Zzl12tYPgHGTA099EqLNaSyL1koE8fCBfOo+Yy/
+	 nLfTR+NyoOFA/wZohkRb1n1PL6qcrsvASAe7vOPQuMX16perFhaEAT8hRq/V2qCUCudTA
+	 ukknw0TxarsyjPi2PeySazZ0vIpkN2zfygARGX4hSam2xGmdqq1XjBwReXWQWbNQIOKuF
+	 sXraD3g3U7I1o8jlMbsPFs0Edy6tIp04YBJ/IZTRI4iXVqAtayy3Z9xvfKe90ZWjIag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7BC6C1F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id AE7A71F01565;
 	Tue, 15 Dec 2026 23:30:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797377457;
-	bh=KrG9fXhewPAnsIi0aMnzWVmNSKcGbgADYYwxJ5nMudE=;
+	bh=SbjkqiOWbnuXg/XOj2NnkK0+6jW5VuiTgULCtqBt2OE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VWqI0qk6wTOSVfLrJhUpZYYHiIpHhni7QU4xgV8FJNnQz5O2KbslBSzPl/gl9syLG
-	 WMsvGeS16MJgvnc0yicj+WLklYdkaR8TprweK9PNTpKS/fj/yHFCrsgWLSNBlSs87l
-	 tuN2/PF/Y1Gcr9hKEKJ3C16+Cp1sbrLCcKdXrLNb6kpI8DMF6a7qNK4qVez3fA8FFq
-	 JjRo7iF67VvQoscA69Ce9h1utSvgseGUwLKRD8HXnxgz8A46vv4uoi6QyS3DCDXd74
-	 G5UL59yYm0BiNFAFsDYGBIyBsBmO5PRkH9UvuaKTKIo2zHiL7aunps1RltpkKfqBzk
-	 eZ8Mx/dqbgh4Q==
+	b=DjK0BOMFCjIQL3M/P1d3YdSYOC/kiZVanu3b8fgsiN1yqWePH6BCY8WVHIruJziqE
+	 i7IZHIfkziT1VYNvdwXHtotYTdl1m2V31K4wfcAEjgKWUUzk71TifgjOU7Xg7E1xOB
+	 U/vZpSPVqhUjnC7gR/zL68ljWOp+2fhg0E49ehQPPqShiREg2iR6cCWdGFU8WEH2U+
+	 ZHuuKzn953MaQrLnBpECErw/TnCWp6DSFz52CAgjcIRmUfndTvo7Ga4kzzbYrSsO+/
+	 E3IFGbxrZwxwtzx7B1F23Ln44W7z/oOnSgmtjEfBjD/F6u00WhFl6BAc62rPwUHo6C
+	 M1IzR8jddb/cA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 09D5A543C6;
+	by lkml.kernel.org (Postfix) with ESMTP id 3D6DF543CF;
 	Tue, 15 Dec 2026 23:30:56 +0000 (UTC)
 From: Colton Pawielski via B4 Relay <devnull+colton.pawielski.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 23:30:56 +0000
-Subject: [PATCH 1/6] sh: fpu: Decode the source register of fcnvds
- correctly
+Date: Tue, 15 Dec 2026 23:30:57 +0000
+Subject: [PATCH 2/6] sh: fpu: Return an exact infinity from float32_mul()
+ and float64_mul()
 X-Mailing-List: linux-sh@vger.kernel.org
 List-Id: <linux-sh.vger.kernel.org>
 List-Post: <mailto:linux-sh@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sh+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-upstream-sh-fpu-emu-v1-1-1700e70bfe12@gmail.com>
+Message-Id: <20261215-upstream-sh-fpu-emu-v1-2-1700e70bfe12@gmail.com>
 References: <20261215-upstream-sh-fpu-emu-v1-0-1700e70bfe12@gmail.com>
 In-Reply-To: <20261215-upstream-sh-fpu-emu-v1-0-1700e70bfe12@gmail.com>
 To: linux-sh@vger.kernel.org
@@ -93,11 +93,11 @@ Cc: Yoshinori Sato <ysato@users.sourceforge.jp>,
  John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
  Colton Pawielski <colton.pawielski@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797377455; l=2139;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797377455; l=2334;
  i=colton.pawielski@gmail.com; s=20261021; h=from:subject:message-id;
- bh=bE5qx5le82qOC6ftZE4gf9M9ivrfSMsTiugm33liBZ8=;
- b=YvNyK+odna6sGYctC0Fa9QMeTW0o0+X1sNtz9msXci+zKFhQRFJCz2vRhKgmzuUAmdnGnfgRl
- rLLG1Tgk+5UCcBiN4+7ul6gyioj7xadGOGf/icYZlYW8/infTh4yRpn
+ bh=JbZVeTSm8/DIPHoLwEc0ZFrUTBeiNqvPp/wYX1BcimE=;
+ b=46OfrOGqZyZ9hGRMp55vGHvXm78fIhpLBhWCt+2MwRMeux6N1+RjcnPQ1PXQ3VFHET473oke2
+ zshpQcKi1pVC4Z5RNsUSeWwmtI2L4rOkYMsaTDXf0Owcxx5XeNSva9L
 X-Developer-Key: i=colton.pawielski@gmail.com; a=ed25519;
  pk=QFoKkkRiV70QY509+evUr/DtmgPqjU3fLV0TaScMuE4=
 X-Endpoint-Received: by B4 Relay for colton.pawielski@gmail.com/20261021
@@ -108,55 +108,56 @@ Content-Transfer-Encoding: 7bit
 
 From: Colton Pawielski <colton.pawielski@gmail.com>
 
-fcnvds DRm,FPUL is encoded as 1111 mmm0 1011 1101: bits 8-11 hold the
-FR number of the even register that starts DRm. ieee_fpe_handler()
-masks that field with 0x7, so for DR8, DR10, DR12 and DR14 it reads
-DR0, DR2, DR4 and DR6 instead.
+When one operand of an emulated fmul is infinite and the other is
+subnormal, float32_mul() and float64_mul() build the infinite result
+with roundAndPackFloat32/64(zSign, 0xff/0x7ff, 0). The rounding
+routines treat that exponent as an overflow: they raise the overflow
+and inexact flags, and in round-to-zero mode return the largest finite
+number instead of infinity. IEEE 754 defines the product of an
+infinity and a nonzero finite number as an exact infinity, with no
+flags raised.
 
-When a subnormal in DR8 or above raises the FPU error exception, the
-handler then looks at the wrong register. If that register holds a
-normal number, infinity or NaN, the instruction is not emulated and
-the task gets SIGFPE. If it holds a zero or a subnormal, the handler
-converts the wrong value and leaves FPUL and the FPSCR flags wrong.
-Compiled code hits this whenever gcc picks DR8 or above for the
-operand, e.g. "fcnvds dr8,fpul" on 0x0000000000000001 with a normal
-number in DR0 kills the task.
+Return packFloat32/64(zSign, 0xff/0x7ff, 0), as float32_div() and
+float64_div() already do for an infinite dividend.
 
-Use the full four-bit field. Also match the opcode exactly: the
-0xf0bd mask accepted any instruction with those bits set, such as
-ftrv (0xf1fd), as fcnvds.
+The emulation currently always rounds to nearest (the rounding mode is
+read from the wrong FPSCR bits, fixed by the next patch), so today only
+the spurious overflow and inexact flags show; with the rounding mode
+read correctly, round-to-zero would also return the wrong value.
 
-Tested on an SH7751R (I-O DATA LANDISK): fcnvds of a subnormal from
-each of DR0..DR14 now gives +0.0 in FPUL with the inexact and
-underflow flags set, where DR8..DR14 previously raised SIGFPE.
+Tested on an SH7751R (I-O DATA LANDISK): fmul of a subnormal and an
+infinity, in both precisions and both rounding modes, now gives
+infinity with no flags raised, matching QEMU's SH-4 FPU.
 
-Fixes: 0f6dee232f84 ("sh: fcnvds fix with denormalized numbers on SH-4 FPU.")
+Fixes: c8c0a1aba9fa ("sh: Support denormalization on SH-4 FPU.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
 ---
- arch/sh/kernel/cpu/sh4/fpu.c | 4 ++--
+ arch/sh/kernel/cpu/sh4/softfloat.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/sh/kernel/cpu/sh4/fpu.c b/arch/sh/kernel/cpu/sh4/fpu.c
-index 03ffd8cdf5424478a0840ad2f0903d4a318afa80..e488cd5f2362bb5c723c1d828e34ab668aaee321 100644
---- a/arch/sh/kernel/cpu/sh4/fpu.c
-+++ b/arch/sh/kernel/cpu/sh4/fpu.c
-@@ -358,13 +358,13 @@ static int ieee_fpe_handler(struct pt_regs *regs)
+diff --git a/arch/sh/kernel/cpu/sh4/softfloat.c b/arch/sh/kernel/cpu/sh4/softfloat.c
+index 42edf2e54e85430b1df930625cb0378d48711bc0..ef90928b592dd67c9448d75ffa3ae281423526a2 100644
+--- a/arch/sh/kernel/cpu/sh4/softfloat.c
++++ b/arch/sh/kernel/cpu/sh4/softfloat.c
+@@ -847,7 +847,7 @@ float32 float32_mul(float32 a, float32 b)
+ 		normalizeFloat32Subnormal(bSig, &bExp, &bSig);
+ 	}
+ 	if ((bExp == 0xff && bSig == 0) || (aExp == 0xff && aSig == 0))
+-		return roundAndPackFloat32(zSign, 0xff, 0);
++		return packFloat32(zSign, 0xff, 0);
  
- 		regs->pc = nextpc;
- 		return 1;
--	} else if ((finsn & 0xf0bd) == 0xf0bd) {
-+	} else if ((finsn & 0xf1ff) == 0xf0bd) {
- 		/* fcnvds - double to single precision convert */
- 		struct task_struct *tsk = current;
- 		int m;
- 		unsigned int hx;
+ 	zExp = aExp + bExp - 0x7F;
+ 	aSig = (aSig | 0x00800000) << 7;
+@@ -887,7 +887,7 @@ float64 float64_mul(float64 a, float64 b)
+ 		normalizeFloat64Subnormal(bSig, &bExp, &bSig);
+ 	}
+ 	if ((aExp == 0x7ff && aSig == 0) || (bExp == 0x7ff && bSig == 0))
+-		return roundAndPackFloat64(zSign, 0x7ff, 0);
++		return packFloat64(zSign, 0x7ff, 0);
  
--		m = (finsn >> 8) & 0x7;
-+		m = (finsn >> 8) & 0xf;
- 		hx = tsk->thread.xstate->hardfpu.fp_regs[m];
- 
- 		if ((tsk->thread.xstate->hardfpu.fpscr & FPSCR_CAUSE_ERROR)
+ 	zExp = aExp + bExp - 0x3FF;
+ 	aSig = (aSig | 0x0010000000000000LL) << 10;
 
 -- 
 2.47.3
