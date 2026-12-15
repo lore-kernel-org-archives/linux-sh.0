@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797377458;
-	b=p3Pl/IXmMTnQPlvWULL6+8A92h1JXPTPXCgNMdXue6ZcSfoQg4cnap3yujGWns7CIxc/
-	 wC7Z42B/6YmeLPUkRdsCfkcnTf8If8344JXa+CHo3yIxKxyHbtSJrGa3eNZD6YR7TBnMD
-	 +W/xyJREXZ7KD+r/IwYDwAW0aN3nVR79UBi4Zeqk6CKFxXk5rW5Gfy9emhPDrtBKS/SLq
-	 F7xw44dIbXKbeeax+5FvSTgKXnaO6mANcSUVtgBazJODiKaVTDHUTytUmq20PEHAajCvQ
-	 Ld2MeS1l8BPO+2r5z5hDWl9Syzuq0ywt8sqMueJowVBt40JYnnUhCjk4RwJjCqrxojQ==
+	b=an1el6UZEbc8q2Xgn5gXYgjR5nFBzUtf3eFaI9XazwXv+rZ0iGZTyED6/vdqT4RL4KU6
+	 XzxXg2u1INUKWPLAUCUmcQcuhIrv0z1ccqLYErwjqcbFO797/S++4w1HkYUJVh+ns4ZYP
+	 gz6u9KCf96UIIvaP8OcMKXk9QnbXHLc1vQmmHPXsNjokhxTwKGLEptbokwtUAGeT/QJKU
+	 DxpqhfTSdsSQjJqoOol0QHgIY+yN4WP8NA8VjqDmaV5VH5ThIXo2ogUOUCAm0rwtKLulI
+	 7tjrSIflT2u4skNA6AeeEStsS/TtWbS49XxajNA/Uf0dzhQFdIawwHS5/zronYp2XJA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797377458;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PgvkO6fk6nyLomaoJG4Xd29JwctPgVlwuH5wjo81f+0=;
-	b=O8+yIaP5bccfyy41FuNt3qPJPyF/92DjpUT+bq//OzaEz7TiMJ0ZAP4VnV2IzmdJD8CB
-	 BMq89XnAzBTsZ2s2DeCNVCUVyOzlvl2IxRbvPC9kst2HtahVTE41wriSJ/InAMGoL7Oca
-	 o+8YTZ/+iNNPV77Cv3IhDFa9HwUU+3PqHQs3hInVZ2cOLY5KmdSssDH8dGfIXm63CnSPT
-	 Fj/LCy5MQRAFGffYiWlxHC2gIxzeKjHwOydbxcXxOEOAbXCCuLvsdhphRN3U4hjcRUndz
-	 o1Im7Xx7mnaZCpfpT+v1Qo4H+hPXgUxnQSFzd3Cn2siL0VvBa7t2fU1F8aCT2ZJrTNQ==
+	bh=7DSjIzaSrg4Oe587gDpeB4RXEBcZJdp+rj6E3zALJ4M=;
+	b=twlUUd8Dw8l0GgXhJdgfEJFGAgzyJo21IAkf2NHCGeTEYrzBa4ghLhfHBx64yuu8uheG
+	 EPY7sUIfEbyeUYI2m0imB1vbPFahWIlQ0bhe8+sMU7WS+T7sxbhZ9nP5GxlStQ6SGJ8J3
+	 hpOinoMU5Vu7RCIMgfd281Oxkhv9eC8m8hXNdxFTrptQESvKTsgDS3YLdCvwyIlKItXRX
+	 N789VhE1baiwynNrGAS4PYwmhJoZDa07hIqAqNvu68iO9itG1fqu5loAp30NlIv3YHye5
+	 J4d+lTj0zy63EOiPYYSEdcgaWCIH55oEf739ZeQU2qSrwtKH7SU7V4QY3JUZEvv24JA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDyMD7kM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WWIUvX/Z";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7434F606A337
-	for <linux-sh@vger.kernel.org>; Tue, 15 Dec 2026 23:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C5C606A33D;
+	Tue, 15 Dec 2026 23:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDyMD7kM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWIUvX/Z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797377458;
-	b=fB6ZmTxfANRwbVAG4MhwctY3AqpIdNLHhGARR7HA0CTldN2ZpQAPa4Iq4jBVOjL9AbIu
-	 h6RcWsJPD0gOWIO71nw7J/mMHmVx3Zbzy1Xv4kI+0esJwvtLb2JaScADIddkesirbI5D1
-	 fwy8SJ15j8lcGq5q7X5uWufgm114o6WRMb7iwqBSkJ2wZJ9zKGvojZjbqM2CxO30QLORj
-	 1t2TKdNpIlYJ6qImrcjplRfwuu4HoNKG5iZGAzLubDklhKDCkECWQ/ju1UHcBLobDDtAv
-	 hiIxWy93L3BDTc6Elb+lKY3cfOlRdlRcsIq2M+zak8vinCEeq1S1KN0xEXpUCsFhImw==
+	b=Jhup1D0kQ9UIqFE+lHD6Rvf5MGSyeLcB4FfgT6xSQZ5ZzqDULHYNHrJ4kJm9Wp4ePLhc
+	 Q46rnWkVbaAhG6KshIQRiHcwdEGPSHdIove//8prBNH2PcE+rbgHw+ytDbK3ZEc0Tp77b
+	 p11bxVUK8oXmBaDuYCwefSl/8qRevBPrTYGI1C1Jsnr84odEhCVk4aL5Y63DclHzdhxXd
+	 DsXRH3VweP/kSG1q/GypApOOB2yn6wJdKkJzz0OZqVfQ2fqCophhqr/5/25f3Yokfz/If
+	 LE85hh9+vCgYNIpXjrZQeFxHl1B4X0CMdXZmwxzBVPRAAvQYox4pMUnnkO6B8957euQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797377458;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PgvkO6fk6nyLomaoJG4Xd29JwctPgVlwuH5wjo81f+0=;
-	b=zlCKvoUoR9Tj1hc2bbyKaHVIaIROvyBH5BrKruSMqun4FAhSxPpR1E+4Ais6oifuk74S
-	 /xd2j3BmnJz0PhK/QXLd/w7smBMGfsTxjeI8+G5YC5t88KeGXV/pB7joY7ckRuiMPtYaw
-	 7PM8nAlK6oMG65sC9bzWHgq1i2xXa08XpbowTE5Wn7m9VnzhEhgw2Ua7VCqgzDMGjwAWl
-	 xSO5AsQyz18Kua4TBKTP2WYC4U2dU+qozhdQh0xv9ddfvqlmLgqdWI36SpQzAYzcFJSPi
-	 YAMPZJGSAK15Yh+CznAZJDTQzUn2xZCAqoPMpXvq+LmmbQz3Kf+56CWgu2CQvUzRzAA==
+	bh=7DSjIzaSrg4Oe587gDpeB4RXEBcZJdp+rj6E3zALJ4M=;
+	b=O6bFN+qa0U+WyEgbUev6T+3d3/IVpSPeM6m5MPxp3D3ZksCokYEOZxOLS37lJgaaUm1P
+	 tIYRjgHf+7PtooxbtH4G7lE0DCDRl3+GB7bskZrlUowGHg7cpw+n9c5NQyvIMI5k0ZMSd
+	 LiAkfhupWLpF7821polydsDuUFUNJtaV+OY07SxqfN163AmF+DvMdfo2TVKQ9n31KOUUm
+	 JNVv4WDfOlDx96fz9rctct8sF1ESaRZgjSAK1DwFxt5ILkCDuZEcNdNQGp955YFdK5fHQ
+	 JXaRBK8/xz2mH9T3cRf8Og5dmMdXTIYoyqyCtPup1sKJQPzd9Wf2CcGUeufEoqLNhTA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8C0E11F01569;
-	Tue, 15 Dec 2026 23:30:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E2D321F01566;
+	Tue, 15 Dec 2026 23:30:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797377458;
-	bh=PgvkO6fk6nyLomaoJG4Xd29JwctPgVlwuH5wjo81f+0=;
+	bh=7DSjIzaSrg4Oe587gDpeB4RXEBcZJdp+rj6E3zALJ4M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BDyMD7kM8B33U4JePf59bLa9xUqeBoytq9bI8jlbfAfMFXyJ7BiVHn1JvoY2CupKn
-	 TNuFq8rPEEYkDANdmivxsYeOGrhfxtlM+dnILzbJlXAMF4P/yK8i1ExSRpD/0+Ya6a
-	 5ug3awx51lINc22n5D+Mrb6U9Ekh32o+F2LCJhGNZ94b2kUIxxEhKQbo1wAYkgLEEo
-	 bBuKgwhcXrbaKUUBr030ffflAFJ7aBtXdw6nfeTW22J1gXSk4YVZnV4nXZIsTL0bUx
-	 T9Yxws77QsmStmxVXSq4uGR3HWFKJF3IZQ/T/ytdwIdywwd+by5SnmzMA6xCyEpzo2
-	 OI+kJVHThfCrQ==
+	b=WWIUvX/Z5qnCSbupae+fY8HW3PPeAsUmx+//nxaFR8Ybhsdd+hrgZrh34nbv1GgHX
+	 TyWLCNNZ1vPpQSOCfmBJ6yPbrPITLsKgvexB6g1gVJt2hov35RDfxW2mwrpg8vHmaV
+	 7UyODH//rd5iisqC3VviHbUqF5iexaV+zSWX5iFCNfpBnlAR3eErdFfVsTEmPm9so8
+	 Ew2jVbk1w7hrZSj62DdjKiGkX9xSiBN5JlEHivNL9eBuDnhqgbswYzgf6T8e59vdSb
+	 n94pkNjSCSJFDDUZnFAEqGQd0iHzznZqfTKt9u9H9QvCrpP9ZXLQeAq3/uZj2JNlFt
+	 rFH0+AjlV0Vbg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 187C0543DF;
-	Tue, 15 Dec 2026 23:30:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 70B8D543D3;
+	Tue, 15 Dec 2026 23:30:56 +0000 (UTC)
 From: Colton Pawielski via B4 Relay <devnull+colton.pawielski.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 23:31:01 +0000
-Subject: [PATCH 6/6] sh: fpu: Emulate fsqrt with a subnormal operand
+Date: Tue, 15 Dec 2026 23:30:58 +0000
+Subject: [PATCH 3/6] sh: fpu: Take the rounding mode from FPSCR.RM
 X-Mailing-List: linux-sh@vger.kernel.org
 List-Id: <linux-sh.vger.kernel.org>
 List-Post: <mailto:linux-sh@vger.kernel.org>
@@ -83,20 +83,20 @@ List-Owner: <mailto:linux-sh+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-upstream-sh-fpu-emu-v1-6-1700e70bfe12@gmail.com>
+Message-Id: <20261215-upstream-sh-fpu-emu-v1-3-1700e70bfe12@gmail.com>
 References: <20261215-upstream-sh-fpu-emu-v1-0-1700e70bfe12@gmail.com>
 In-Reply-To: <20261215-upstream-sh-fpu-emu-v1-0-1700e70bfe12@gmail.com>
 To: linux-sh@vger.kernel.org
 Cc: Yoshinori Sato <ysato@users.sourceforge.jp>, 
  Rich Felker <dalias@libc.org>, 
  John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
- Colton Pawielski <colton.pawielski@gmail.com>
+ Colton Pawielski <colton.pawielski@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797377455; l=8877;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797377455; l=3068;
  i=colton.pawielski@gmail.com; s=20261021; h=from:subject:message-id;
- bh=akD1U8CV3ZAcnaBD1Rm6QFj6rPy/gFKY1a1ejexTRts=;
- b=tkDSBNeyYpAWudESDv9AFR27Pfcw6P8RbT5fLdPm/4uYz1mVjvPwkKPB9PoaIOoq/U07vUeQh
- 7FoCC72IHKGD3SVaLfYP5CmJJaNr9452587zTqzwcysXSBqnq6TNnQY
+ bh=rEqYVuau2Tlyso9bfpvNfZA+epQW2ul6ql24dSlGmrw=;
+ b=7JOYmwdsbesuTzZMaldXWu77AaikXamd1wAMaWR9HraQk1/NbITt3tkaZJfDlaiG9lSxWQ/qv
+ 7e3vA+R6/ZkAODC+OJthdGIKefuNSU5dHmslOifymwmz9SWWDb+h+HQ
 X-Developer-Key: i=colton.pawielski@gmail.com; a=ed25519;
  pk=QFoKkkRiV70QY509+evUr/DtmgPqjU3fLV0TaScMuE4=
 X-Endpoint-Received: by B4 Relay for colton.pawielski@gmail.com/20261021
@@ -107,265 +107,73 @@ Content-Transfer-Encoding: 7bit
 
 From: Colton Pawielski <colton.pawielski@gmail.com>
 
-With FPSCR.DN = 0, fsqrt of a subnormal raises the FPU error
-exception, in single and double precision alike. ieee_fpe_handler()
-does not know fsqrt, so the task gets SIGFPE (si_code SI_KERNEL)
-instead of the square root, although the result is an ordinary normal
-number: sqrt(4.9e-324) is 2.2e-162. gcc emits fsqrt inline under
--fno-math-errno or -ffast-math, so such code is killed by an input
-that the other arithmetic instructions handle through the emulation.
+The SH-4 FPU error emulation rounds according to
+float_rounding_mode(), which reads FPSCR_ROUNDING_MODE(fpscr). That
+macro extracts bits 21:20, which are FPSCR.FR and FPSCR.SZ; the rounding
+mode, FPSCR.RM, is bits 1:0. FR and SZ are normally 0, so every
+emulated instruction (fadd, fsub, fmul, fdiv, fcnvds, ...) rounds to
+nearest even when the task has selected round to zero, and the result
+is then one ulp larger in magnitude than the hardware and IEEE 754
+give.
 
-Add float32_sqrt() and float64_sqrt() to the SH-4 softfloat code,
-taken from SoftFloat-2b as arch/arm/nwfpe carries it, and emulate
-fsqrt FRn and fsqrt DRn with them. A negative subnormal yields the
-FPU's default NaN with the invalid flag, as the hardware does for any
-negative operand.
+Read bits 1:0. With the rounding mode read correctly, the sign of an
+exact zero difference in subFloat64Sigs() and subFloat32Sigs() would
+change: they return -0 when the mode is FPSCR_RM_ZERO, a value
+carried over from SoftFloat's float_round_down when the code was
+ported. IEEE 754 gives +0 for x - x in every mode except rounding
+toward negative infinity, which the SH-4 FPU does not have, so return
++0 unconditionally.
 
-Tested on an SH7751R (I-O DATA LANDISK): fsqrt of subnormals now
-returns the correctly rounded square root in both precisions.
+Tested on an SH7751R (I-O DATA LANDISK): for 2000 subnormal operands
+each of fadd, fmul, fdiv (single and double), fcnvds and fcnvsd, in
+both rounding modes, the emulated results and IEEE exception flags now
+match QEMU's SH-4 FPU, which computes subnormals directly; before,
+about half of the inexact round-to-zero results were one ulp too
+large. x - x of a subnormal gives +0 in both modes.
 
 Fixes: c8c0a1aba9fa ("sh: Support denormalization on SH-4 FPU.")
+Cc: stable@vger.kernel.org
 Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
 ---
- arch/sh/kernel/cpu/sh4/fpu.c       |  34 ++++++++
- arch/sh/kernel/cpu/sh4/softfloat.c | 161 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 195 insertions(+)
+ arch/sh/include/cpu-sh4/cpu/fpu.h  | 2 +-
+ arch/sh/kernel/cpu/sh4/softfloat.c | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/sh/kernel/cpu/sh4/fpu.c b/arch/sh/kernel/cpu/sh4/fpu.c
-index 1eaa517d98b46838381306e502def3706ee6c05f..402b2e3cf3e6664e71d043c9571f167661809909 100644
---- a/arch/sh/kernel/cpu/sh4/fpu.c
-+++ b/arch/sh/kernel/cpu/sh4/fpu.c
-@@ -33,6 +33,8 @@ extern unsigned long long float64_sub(unsigned long long a,
- 				      unsigned long long b);
- extern unsigned long int float32_sub(unsigned long int a, unsigned long int b);
- extern unsigned long int float64_to_float32(unsigned long long a);
-+extern unsigned long long float64_sqrt(unsigned long long a);
-+extern unsigned long int float32_sqrt(unsigned long int a);
- static unsigned int fpu_exception_flags;
+diff --git a/arch/sh/include/cpu-sh4/cpu/fpu.h b/arch/sh/include/cpu-sh4/cpu/fpu.h
+index 29f451bfef19b45db322296b21595ed7f4055aa1..4ed83a0c1015cb664495240d594d8cd3eb8cf4a7 100644
+--- a/arch/sh/include/cpu-sh4/cpu/fpu.h
++++ b/arch/sh/include/cpu-sh4/cpu/fpu.h
+@@ -23,7 +23,7 @@
+ #define FPSCR_CAUSE_ERROR 	(1<<17)
  
- /*
-@@ -379,6 +381,38 @@ static int ieee_fpe_handler(struct pt_regs *regs)
- 		} else
- 			return 0;
+ #define FPSCR_DBL_PRECISION	(1<<19)
+-#define FPSCR_ROUNDING_MODE(x)	((x >> 20) & 3)
++#define FPSCR_ROUNDING_MODE(x)	((x) & 3)
+ #define FPSCR_RM_NEAREST	(0)
+ #define FPSCR_RM_ZERO		(1)
  
-+		regs->pc = nextpc;
-+		return 1;
-+	} else if ((finsn & 0xf0ff) == 0xf06d) {
-+		/* fsqrt */
-+		struct task_struct *tsk = current;
-+		int fpscr;
-+		int n, prec;
-+		unsigned int hx;
-+
-+		n = (finsn >> 8) & 0xf;
-+		hx = tsk->thread.xstate->hardfpu.fp_regs[n];
-+		fpscr = tsk->thread.xstate->hardfpu.fpscr;
-+		prec = fpscr & FPSCR_DBL_PRECISION;
-+
-+		if ((fpscr & FPSCR_CAUSE_ERROR)
-+		    && (prec && ((hx & 0x7fffffff) < 0x00100000))) {
-+			long long llx;
-+
-+			/* FPU error because of denormal (doubles) */
-+			llx = ((long long)hx << 32)
-+			    | tsk->thread.xstate->hardfpu.fp_regs[n + 1];
-+			llx = float64_sqrt(llx);
-+			tsk->thread.xstate->hardfpu.fp_regs[n] = llx >> 32;
-+			tsk->thread.xstate->hardfpu.fp_regs[n + 1] = llx & 0xffffffff;
-+		} else if ((fpscr & FPSCR_CAUSE_ERROR)
-+			   && (!prec && ((hx & 0x7fffffff) < 0x00800000))) {
-+			/* FPU error because of denormal (floats) */
-+			hx = float32_sqrt(hx);
-+			tsk->thread.xstate->hardfpu.fp_regs[n] = hx;
-+		} else
-+			return 0;
-+
- 		regs->pc = nextpc;
- 		return 1;
- 	}
 diff --git a/arch/sh/kernel/cpu/sh4/softfloat.c b/arch/sh/kernel/cpu/sh4/softfloat.c
-index 0e101d44f84d88d772e686e108fbdac9814e65f5..ad43c53e37ded80b42e6abb0f1e21410d5dbf3e3 100644
+index ef90928b592dd67c9448d75ffa3ae281423526a2..0e101d44f84d88d772e686e108fbdac9814e65f5 100644
 --- a/arch/sh/kernel/cpu/sh4/softfloat.c
 +++ b/arch/sh/kernel/cpu/sh4/softfloat.c
-@@ -87,6 +87,8 @@ float32 float32_div(float32 a, float32 b);
- float32 float32_mul(float32 a, float32 b);
- float64 float64_mul(float64 a, float64 b);
- float32 float64_to_float32(float64 a);
-+float32 float32_sqrt(float32 a);
-+float64 float64_sqrt(float64 a);
- void add128(bits64 a0, bits64 a1, bits64 b0, bits64 b1, bits64 * z0Ptr,
- 		   bits64 * z1Ptr);
- void sub128(bits64 a0, bits64 a1, bits64 b0, bits64 b1, bits64 * z0Ptr,
-@@ -108,6 +110,7 @@ static float32 addFloat32Sigs(float32 a, float32 b, flag zSign);
- static void normalizeFloat64Subnormal(bits64 aSig, int16 * zExpPtr,
- 				      bits64 * zSigPtr);
- static bits64 estimateDiv128To64(bits64 a0, bits64 a1, bits64 b);
-+static bits32 estimateSqrt32(int16 aExp, bits32 a);
- static void normalizeFloat32Subnormal(bits32 aSig, int16 * zExpPtr,
- 				      bits32 * zSigPtr);
- 
-@@ -928,3 +931,161 @@ float32 float64_to_float32(float64 a)
-     }
-     return roundAndPackFloat32(aSign, aExp, zSig);
- }
-+
-+/*
-+ * The default NaN the SH-4 FPU produces for an invalid operation, as
-+ * fsqrt of a negative number gives with FPSCR.DN = 0.
-+ */
-+#define float32_default_nan 0x7FBFFFFF
-+#define float64_default_nan LIT64(0x7FF7FFFFFFFFFFFF)
-+
-+/*
-+ * Returns an approximation to the square root of the 32-bit significand
-+ * given by `a'.  Considered as an integer, `a' must be at least 2^31.  If
-+ * bit 0 of `aExp' (the least significant bit of an exponent) is 1, the
-+ * integer returned approximates 2^31*sqrt(`a'/2^31), where `a' is
-+ * considered an integer.  If bit 0 of `aExp' is 0, the integer returned
-+ * approximates 2^31*sqrt(`a'/2^30).  In either case, the approximation
-+ * returned lies strictly within +/-2 of the exact value.
-+ */
-+static bits32 estimateSqrt32(int16 aExp, bits32 a)
-+{
-+	static const bits16 sqrtOddAdjustments[] = {
-+		0x0004, 0x0022, 0x005D, 0x00B1, 0x011D, 0x019F, 0x0236, 0x02E0,
-+		0x039C, 0x0468, 0x0545, 0x0631, 0x072B, 0x0832, 0x0946, 0x0A67
-+	};
-+	static const bits16 sqrtEvenAdjustments[] = {
-+		0x0A2D, 0x08AF, 0x075A, 0x0629, 0x051A, 0x0429, 0x0356, 0x029E,
-+		0x0200, 0x0179, 0x0109, 0x00AF, 0x0068, 0x0034, 0x0012, 0x0002
-+	};
-+	int8 index;
-+	bits32 z;
-+	bits64 A;
-+
-+	index = (a >> 27) & 15;
-+	if (aExp & 1) {
-+		z = 0x4000 + (a >> 17) - sqrtOddAdjustments[index];
-+		z = ((a / z) << 14) + (z << 15);
-+		a >>= 1;
-+	} else {
-+		z = 0x8000 + (a >> 17) - sqrtEvenAdjustments[index];
-+		z = a / z + z;
-+		z = (z >= 0x20000) ? 0xFFFF8000 : (z << 15);
-+		if (z <= a)
-+			return (bits32) (((sbits32) a) >> 1);
-+	}
-+	A = ((bits64) a) << 31;
-+	do_div(A, z);
-+	return ((bits32) A) + (z >> 1);
-+}
-+
-+/*
-+ * Returns the square root of the single-precision floating-point value `a'.
-+ * The operation is performed according to the IEC/IEEE Standard for Binary
-+ * Floating-point Arithmetic.
-+ */
-+float32 float32_sqrt(float32 a)
-+{
-+	flag aSign;
-+	int16 aExp, zExp;
-+	bits32 aSig, zSig;
-+	bits64 rem, term;
-+
-+	aSig = extractFloat32Frac(a);
-+	aExp = extractFloat32Exp(a);
-+	aSign = extractFloat32Sign(a);
-+	if (aExp == 0xFF) {
-+		if (aSig || !aSign)
-+			return a;
-+		float_raise(FPSCR_CAUSE_INVALID);
-+		return float32_default_nan;
-+	}
-+	if (aSign) {
-+		if ((aExp | aSig) == 0)
-+			return a;
-+		float_raise(FPSCR_CAUSE_INVALID);
-+		return float32_default_nan;
-+	}
-+	if (aExp == 0) {
-+		if (aSig == 0)
-+			return 0;
-+		normalizeFloat32Subnormal(aSig, &aExp, &aSig);
-+	}
-+	zExp = ((aExp - 0x7F) >> 1) + 0x7E;
-+	aSig = (aSig | 0x00800000) << 8;
-+	zSig = estimateSqrt32(aExp, aSig) + 2;
-+	if ((zSig & 0x7F) <= 5) {
-+		if (zSig < 2) {
-+			zSig = 0xFFFFFFFF;
-+		} else {
-+			aSig >>= aExp & 1;
-+			term = ((bits64) zSig) * zSig;
-+			rem = (((bits64) aSig) << 32) - term;
-+			while ((sbits64) rem < 0) {
-+				--zSig;
-+				rem += (((bits64) zSig) << 1) | 1;
-+			}
-+			zSig |= (rem != 0);
-+		}
-+	}
-+	shift32RightJamming(zSig, 1, &zSig);
-+	return roundAndPackFloat32(0, zExp, zSig);
-+}
-+
-+/*
-+ * Returns the square root of the double-precision floating-point value `a'.
-+ * The operation is performed according to the IEC/IEEE Standard for Binary
-+ * Floating-point Arithmetic.
-+ */
-+float64 float64_sqrt(float64 a)
-+{
-+	flag aSign;
-+	int16 aExp, zExp;
-+	bits64 aSig, zSig;
-+	bits64 rem0, rem1, term0, term1;
-+
-+	aSig = extractFloat64Frac(a);
-+	aExp = extractFloat64Exp(a);
-+	aSign = extractFloat64Sign(a);
-+	if (aExp == 0x7FF) {
-+		if (aSig || !aSign)
-+			return a;
-+		float_raise(FPSCR_CAUSE_INVALID);
-+		return float64_default_nan;
-+	}
-+	if (aSign) {
-+		if ((aExp | aSig) == 0)
-+			return a;
-+		float_raise(FPSCR_CAUSE_INVALID);
-+		return float64_default_nan;
-+	}
-+	if (aExp == 0) {
-+		if (aSig == 0)
-+			return 0;
-+		normalizeFloat64Subnormal(aSig, &aExp, &aSig);
-+	}
-+	zExp = ((aExp - 0x3FF) >> 1) + 0x3FE;
-+	aSig |= LIT64(0x0010000000000000);
-+	zSig = estimateSqrt32(aExp, aSig >> 21);
-+	zSig <<= 31;
-+	aSig <<= 9 - (aExp & 1);
-+	zSig = estimateDiv128To64(aSig, 0, zSig) + zSig + 2;
-+	if ((zSig & 0x3FF) <= 5) {
-+		if (zSig < 2) {
-+			zSig = LIT64(0xFFFFFFFFFFFFFFFF);
-+		} else {
-+			aSig <<= 2;
-+			mul64To128(zSig, zSig, &term0, &term1);
-+			sub128(aSig, 0, term0, term1, &rem0, &rem1);
-+			while ((sbits64) rem0 < 0) {
-+				--zSig;
-+				term0 = zSig >> 63;
-+				term1 = (zSig << 1) | 1;
-+				add128(rem0, rem1, term0, term1, &rem0, &rem1);
-+			}
-+			zSig |= ((rem0 | rem1) != 0);
-+		}
-+	}
-+	shift64RightJamming(zSig, 1, &zSig);
-+	return roundAndPackFloat64(0, zExp, zSig);
-+}
+@@ -246,7 +246,7 @@ static float64 subFloat64Sigs(float64 a, float64 b, flag zSign)
+ 		goto aBigger;
+ 	if (aSig < bSig)
+ 		goto bBigger;
+-	return packFloat64(float_rounding_mode() == FPSCR_RM_ZERO, 0, 0);
++	return packFloat64(0, 0, 0);
+       bExpBigger:
+ 	if (bExp == 0x7FF) {
+ 		return packFloat64(zSign ^ 1, 0x7FF, 0);
+@@ -476,7 +476,7 @@ static float32 subFloat32Sigs(float32 a, float32 b, flag zSign)
+ 		goto aBigger;
+ 	if (aSig < bSig)
+ 		goto bBigger;
+-	return packFloat32(float_rounding_mode() == FPSCR_RM_ZERO, 0, 0);
++	return packFloat32(0, 0, 0);
+       bExpBigger:
+ 	if (bExp == 0xFF) {
+ 		return packFloat32(zSign ^ 1, 0xFF, 0);
 
 -- 
 2.47.3
